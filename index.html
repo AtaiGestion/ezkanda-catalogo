@@ -327,11 +327,11 @@ const EMAIL = 'ezkanda@ezkanda.com';
 // WhatsApp: móvil con prefijo de país y sin espacios, p. ej. '34600111222'. Vacío = botón oculto.
 const WHATSAPP = '34681605219';
 const wa = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
-// Novedades 2027: [título, subtítulo, foto, referencias]
+// Novedades 2027: [título, subtítulo, foto, referencias, categoría opcional que se abre al pulsar la tarjeta]
 const NOVEDADES = [
   ['Rinconero Kosmos 70 · medida 60', 'Nueva medida 60 · izquierdo y derecho', 'f-RCH70.jpg', ['RCH70I60','RCH70D60']],
   ['Rinconero Kosmos 80 · medida 60', 'Nueva medida 60 · izquierdo y derecho', 'f-RCH80.jpg', ['RCH80I60','RCH80D60']],
-  ['Soporte para copas', 'De 1, 2 o 3 filas', 'f-FO904.jpg', ['FO9041','FO9042','FO9044']],
+  ['Gama Kosmos con fondo reducido', 'Botelleros, verduleros, cestos y tolvas · muebles de 70 y 80', 'f-BCHE.jpg', ['BCHE15x70','VCHE15x70','VCHE15.3x70','CMCHE25','TCHE25'], 'Fondo reducido'],
 ];
 const PEDIDOS = false; // fase 1: solo consulta. Poner true para activar carrito y pedidos.
 if (!PEDIDOS) document.documentElement.classList.add('noped');
@@ -347,14 +347,18 @@ const save = () => { try { localStorage.setItem('ezk_cart', JSON.stringify(cart)
 
 function name(p){ return p.desc || [p.grupo || p.familia, p.attrs].filter(Boolean).join(' · ') || p.tipo; }
 function paintNov(){
-  $('#nov').innerHTML = NOVEDADES.map(([t, sub, foto, refs]) => {
+  $('#nov').innerHTML = NOVEDADES.map(([t, sub, foto, refs, cat]) => {
     const ok = refs.filter(r => byRef[r]);
-    return ok.length ? `<div class="nc" role="button" tabindex="0" data-ref="${esc(ok[0])}"><span class="nb">NUEVO</span><img loading="lazy" src="img/${esc(foto)}" alt="${esc(t)}"><div><strong>${esc(t)}</strong><small>${esc(sub)}</small><div class="rf">${ok.map(r => `<span data-ref="${esc(r)}">${esc(r)}</span>`).join('')}</div></div></div>` : '';
+    return ok.length ? `<div class="nc" role="button" tabindex="0" ${cat ? `data-ncat="${esc(cat)}"` : `data-ref="${esc(ok[0])}"`}><span class="nb">NUEVO</span><img loading="lazy" src="img/${esc(foto)}" alt="${esc(t)}"><div><strong>${esc(t)}</strong><small>${esc(sub)}</small><div class="rf">${ok.map(r => `<span data-ref="${esc(r)}">${esc(r)}</span>`).join('')}</div></div></div>` : '';
   }).join('');
   if (!$('#nov').innerHTML) $('#nov').parentElement.hidden = true;
 }
-document.addEventListener('click', e => { const n = e.target.closest('#nov [data-ref]'); if (n) { e.stopPropagation(); ficha(n.dataset.ref); } }, true);
-document.addEventListener('keydown', e => { const n = e.target.closest?.('#nov .nc'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ficha(n.dataset.ref); } });
+function novGo(n){
+  if (n.dataset.ref) return ficha(n.dataset.ref);
+  f.tipo = n.dataset.ncat; f.ancho = ''; $('#fTipo').value = f.tipo; apply(); $('#bar').scrollIntoView({behavior:'smooth'});
+}
+document.addEventListener('click', e => { const n = e.target.closest('#nov [data-ref], #nov [data-ncat]'); if (n) { e.stopPropagation(); novGo(n); } }, true);
+document.addEventListener('keydown', e => { const n = e.target.closest?.('#nov .nc'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); novGo(n); } });
 if (WHATSAPP) { const a = $('#wa'); a.hidden = false; a.href = wa('Hola, tengo una consulta sobre el catálogo de EZKANDA.'); }
 function img(p){ return 'img/' + (p.foto || p.ims[0] || 'logo.png'); }
 
