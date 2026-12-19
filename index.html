@@ -156,12 +156,12 @@ footer a{color:#fff}
 .nc .rf{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .nc .rf span{border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:600;background:var(--bg)}
 .nc .rf span:hover{border-color:var(--or);color:var(--or)}
-.wa{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:999px;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.25);text-decoration:none}
+.wa{position:fixed;left:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:999px;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.25);text-decoration:none}
 .wa[hidden]{display:none}.wa:hover{transform:scale(1.06)}.wa svg{width:32px;height:32px}
-.wa span{position:absolute;right:66px;background:var(--dk);color:#fff;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.wa span{position:absolute;left:66px;background:var(--dk);color:#fff;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
 .wa:hover span{opacity:1}
 .fd .dh .vw{flex:none;background:#25d366}
-@media(max-width:600px){.ng{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 6px}.nc{flex:0 0 72%;scroll-snap-align:start}.nov{padding-top:20px}.nov h2{font-size:20px}.wa{width:52px;height:52px;right:14px;bottom:14px}}
+@media(max-width:600px){.ng{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 6px}.nc{flex:0 0 72%;scroll-snap-align:start}.nov{padding-top:20px}.nov h2{font-size:20px}.wa{width:52px;height:52px;left:14px;bottom:14px}}
 @media print{.wa{display:none!important}}
 .cats{padding-top:28px;padding-bottom:8px}
 .cats h2{font-size:24px;margin-bottom:14px}
@@ -331,7 +331,6 @@ const wa = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 const NOVEDADES = [
   ['Rinconero Kosmos 70 · medida 60', 'Nueva medida 60 · izquierdo y derecho', 'f-RCH70.jpg', ['RCH70I60','RCH70D60']],
   ['Rinconero Kosmos 80 · medida 60', 'Nueva medida 60 · izquierdo y derecho', 'f-RCH80.jpg', ['RCH80I60','RCH80D60']],
-  ['Tolva de baño abatible', 'Serie Classic · muebles de 300, 400 y 450 mm', 'f-TBA.jpg', ['TBA 30','TBA 40','TBA 45']],
   ['Soporte para copas', 'De 1, 2 o 3 filas', 'f-FO904.jpg', ['FO9041','FO9042','FO9044']],
 ];
 const PEDIDOS = false; // fase 1: solo consulta. Poner true para activar carrito y pedidos.
