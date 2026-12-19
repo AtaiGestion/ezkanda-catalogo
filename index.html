@@ -382,12 +382,15 @@ function anchoDe(p){
   if (!m) m = p.ref.match(/^[A-Z]+(\d{2})(?:\.\d)?(?=\s|$|[A-Z]{1,3}(\s|$)|CJ)/i);
   return m ? m[1] : '';
 }
+// Foto fija para la casilla de algunas categorías
+const CAT_IMG = {'Tolvas':'f-TCH.jpg','Sobre cajón':'f-BCHCJ.jpg','Fondo reducido':'f-BCHE.jpg','Rinconeros':'f-RCH70.jpg'};
 function paintCats(tipos){
   const ORDEN = ['Botelleros','Paneros','Verduleros','Rinconeros','Cestos multiusos','Tolvas','Sobre cajón','Fondo reducido','Tornos y bajo fregadero','Bastidores','Accesorios y recambios'];
   const T = ORDEN.filter(t => tipos.includes(t)).concat(tipos.filter(t => !ORDEN.includes(t)));
   $('#cats').innerHTML = T.map(t => {
     const ps = P.filter(p => p.tipo === t), pic = ps.find(p => p.foto) || ps.find(p => p.ims.length) || ps[0];
-    return `<button data-cat="${esc(t)}" aria-pressed="false"><img loading="lazy" src="${esc(img(pic))}" alt=""><b>${esc(t)}</b><span>${ps.length} referencias</span></button>`;
+    const src = CAT_IMG[t] ? 'img/' + CAT_IMG[t] : img(pic);
+    return `<button data-cat="${esc(t)}" aria-pressed="false"><img loading="lazy" src="${esc(src)}" alt=""><b>${esc(t)}</b><span>${ps.length} referencias</span></button>`;
   }).join('');
 }
 function paintAnchos(base){
