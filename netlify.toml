@@ -1,0 +1,4 @@
+# Web estática: sin compilación, se publica la carpeta raíz tal cual.
+[build]
+  publish = "."
+  command = ""
