@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EZKANDA · Catálogo técnico</title>
+<meta name="claude:search" content="Portal B2B de EZKANDA para distribuidores y carpinteros: catálogo técnico en web con buscador y filtros por serie (KOSMOS, CLASSIC), altura de mueble y tipo de producto, ficha con plano e instrucciones de montaje, Parecido a un catálogo de producto online.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#16171a,#eceae6);--mute:light-dark(#62656c,#a3a6ad);--line:light-dark(#e3e3e0,#2b2d31);--card:light-dark(#f6f5f2,#1a1b1e);--or:#e35f21;--or2:light-dark(#fdeee5,#3a2216);--dk:#2a2b2e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--dk);color:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{height:40px;width:auto;display:block}
+header nav{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header a{color:#fff;text-decoration:none;opacity:.85}
+header a:hover{opacity:1;text-decoration:underline}
+.cartbtn{background:var(--or);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:600;min-height:44px}
+.hero{background:var(--or);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end;padding-top:34px;padding-bottom:28px}
+.hero h1{font-size:clamp(30px,4.2vw,44px)}
+.hero p{margin:12px 0 0;max-width:60ch;font-size:17px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;justify-content:flex-end}
+.stats div{font:700 34px "Space Grotesk"}.stats span{display:block;font:500 13px Inter;opacity:.9}
+.bar{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:64px;z-index:4}
+.bar .wrap{display:flex;gap:10px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;align-items:center}
+.bar input[type=search]{flex:1 1 260px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--bg)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg button{border:0;background:none;padding:0 14px;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--dk);color:#fff}
+.bar select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg)}
+.count{color:var(--mute);font-size:14px;margin:16px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.it .ph{background:#fff;aspect-ratio:4/3;display:block;border:0;padding:0;width:100%;overflow:hidden}
+.it .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.it .ph img.f{object-fit:contain;padding:6px}
+.it .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ref{font:700 18px "Space Grotesk";color:var(--ink);background:none;border:0;padding:0;text-align:left}
+.ref:hover{color:var(--or)}
+.nm{font-size:14px;color:var(--mute);line-height:1.35}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.tag.s{background:var(--or2);border-color:transparent}
+.buy{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:6px}
+.pr{font:700 20px "Space Grotesk";margin-right:auto}
+.pr small{font:400 12px Inter;color:var(--mute);display:block}
+.qty{width:64px;min-height:44px;border:1px solid var(--line);border-radius:10px;text-align:center;background:var(--bg)}
+.add{min-height:44px;border:0;border-radius:10px;background:var(--dk);color:#fff;padding:0 14px;font-weight:600}
+.add.ok{background:var(--or)}
+.more{display:block;margin:22px auto 40px;min-height:44px;padding:0 26px;border-radius:999px;border:1px solid var(--ink);background:none;font-weight:600}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(1000px,96vw);width:100%;background:var(--bg);color:var(--ink);max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dh{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:1}
+.dh h2{font-size:24px;margin-right:auto}
+.x{border:0;background:var(--card);border-radius:999px;width:44px;height:44px;font-size:22px}
+.fic{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;padding:18px}
+.pages{display:flex;flex-direction:column;gap:10px}
+.pages img{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.n{text-align:right;white-space:nowrap}
+.cartl td{padding:9px 6px}
+.cartl .qty{width:58px}
+.rm{border:0;background:none;color:var(--mute);min-height:44px;min-width:44px;font-size:18px}
+.tot{display:flex;justify-content:space-between;font:700 22px "Space Grotesk";padding:14px 0}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+form label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--mute)}
+form .w{grid-column:1/-1}
+form input,form textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+.send{grid-column:1/-1;min-height:50px;border:0;border-radius:12px;background:var(--or);color:#fff;font-weight:700;font-size:17px}
+.pad{padding:18px}
+.note{font-size:13.5px;color:var(--mute)}
+pre.ord{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;max-height:260px;overflow:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.btn{min-height:44px;border-radius:10px;padding:0 16px;border:1px solid var(--ink);background:none;font-weight:600;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.btn.p{background:var(--or);border-color:var(--or);color:#fff}
+footer{background:var(--dk);color:#d8d8d8;font-size:14px}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;padding-top:24px;padding-bottom:24px}
+footer a{color:#fff}
+@media(max-width:760px){.hero .wrap,.fic{grid-template-columns:minmax(0,1fr)}.stats{justify-content:flex-start}.bar{position:static}form{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.dist{border-top:1px solid var(--line);margin-top:40px;padding:44px 0}
+.dist .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
+.dist h2{font-size:clamp(28px,4vw,40px)}
+.dist p{color:var(--mute);max-width:52ch}
+.dist ul{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dist li{background:var(--card);border-radius:12px;padding:12px 14px;font-weight:600}
+.dist li span{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.dist svg{width:100%;height:auto;max-height:520px}
+.dist svg text{font:600 18px Inter,sans-serif;fill:var(--ink)}
+@media(max-width:760px){.dist .wrap{grid-template-columns:minmax(0,1fr)}}
+.fd{max-width:min(1240px,98vw);height:94vh;max-height:94vh;display:none;flex-direction:column}
+.fd[open]{display:flex}
+.fd .dh{flex-wrap:wrap;row-gap:8px}
+.fd .dh .t{margin-right:auto;min-width:0}
+.fd .dh .t h2{font-size:24px;margin:0}.fd .dh .t div{color:var(--mute);font-size:15px}
+.fd .dh .buy{margin:0}
+.tabs{display:flex;gap:10px;padding:0 18px;border-bottom:1px solid var(--line);overflow-x:auto;flex:none}
+.tabs button{border:0;background:none;padding:12px 10px;flex:none;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--or)}
+.tabs button span{font-weight:400;font-size:13px;margin-left:4px;opacity:.8}
+.fb{overflow:auto;flex:1;padding:20px 18px}
+.res{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
+.hero-im{background:#fff;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;overflow:hidden}
+.hero-im img{width:100%;height:100%;object-fit:contain}
+.dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0 0 18px}
+.dl dt{color:var(--mute)}.dl dd{margin:0;font-weight:600}
+.go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 22px}
+.go button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;text-align:left;font-weight:600;min-height:64px}
+.go button span{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.go button:hover{border-color:var(--or)}
+.gal{display:flex;flex-direction:column;gap:18px;max-width:1100px;margin:0 auto}
+.gal img{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+.vid{aspect-ratio:16/9;width:100%;max-width:960px;border:0;border-radius:12px;background:#000}
+.empty{background:var(--card);border-radius:12px;padding:28px;max-width:640px}
+@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}.go{grid-template-columns:minmax(0,1fr)}}
+.lnk{border:0;background:none;padding:0;color:var(--or);font-weight:700;text-decoration:underline;cursor:pointer}
+.hero-im{cursor:zoom-in;position:relative}
+.hero-im img{transition:transform .15s ease-out}
+.hero-im.on img{transform:scale(2.4)}
+.hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(22,23,26,.75);color:#fff;font-size:13px;padding:5px 12px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.gal img{cursor:zoom-in}
+#dZoom{max-width:100vw;width:100vw;height:100vh;max-height:100vh;border-radius:0;background:#0f1012;color:#fff;overflow:hidden}
+#dZoom .st{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;display:flex;align-items:center;justify-content:center}
+#dZoom .st.drag{cursor:grabbing}
+#dZoom .st img{max-width:96vw;max-height:92vh;transform-origin:center;user-select:none;-webkit-user-drag:none;background:#fff;border-radius:6px}
+#dZoom .zb{position:absolute;top:14px;right:14px;display:flex;gap:8px;z-index:2}
+#dZoom .zb button{width:48px;height:48px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px}
+#dZoom .zh{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:13px;opacity:.75;z-index:2;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:12px}.brand span{color:#fff;opacity:.8;font-size:14px;border-left:1px solid rgba(255,255,255,.3);padding-left:12px;white-space:nowrap}
+.eyebrow{font:600 14px Inter;text-transform:uppercase;letter-spacing:.08em;opacity:.9;margin-bottom:10px}
+@media(max-width:520px){.brand span{display:none}}
+.noped #cartBtn,.noped .add,.noped .qty{display:none}
+.vf{border:0;background:var(--dk);color:#fff;border-radius:10px;padding:10px 16px;font-weight:600;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;flex:1;justify-content:center}
+.fd .dh .vf{flex:none;background:var(--or)}
+.cats{padding-top:28px;padding-bottom:8px}
+.cats h2{font-size:24px;margin-bottom:14px}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cg button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .15s}
+.cg button:hover{border-color:var(--or);transform:translateY(-2px)}
+.cg button[aria-pressed=true]{border-color:var(--or);box-shadow:0 0 0 2px var(--or) inset}
+.cg img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px}
+.cg b{font:600 15px "Space Grotesk",Inter,sans-serif;line-height:1.2}.cg span{font-size:13px;color:var(--mute)}
+.anchos{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%}
+.anchos>span{font-size:14px;color:var(--mute);margin-right:4px}
+.anchos button{border:1px solid var(--line);background:var(--bg);border-radius:999px;min-width:48px;min-height:40px;padding:0 12px;font-weight:600}
+.anchos button[aria-pressed=true]{background:var(--dk);color:#fff;border-color:var(--dk)}
+.anchos button:disabled{opacity:.35;cursor:default}
+@media(max-width:600px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .it{border-radius:12px}
+  .it .ph{aspect-ratio:1}
+  .it .bd{padding:8px 10px 10px;gap:4px}
+  .it .ref{font-size:15px}
+  .it .nm{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .it .tags .tag:not(.s){display:none}
+  .it .tag{font-size:11.5px;padding:2px 8px}
+  .it .vf{min-height:38px;padding:6px 10px;font-size:14px}
+  .cats{padding-top:18px}.cats h2{font-size:20px;margin-bottom:10px}
+  .cg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;margin:0 -18px;padding-left:18px;padding-right:18px}
+  .cg button{flex:0 0 120px;scroll-snap-align:start;padding:8px}
+  .cg b{font-size:13.5px}.cg span{font-size:12px}
+  .hero .wrap{padding-top:22px;padding-bottom:20px}.hero p{font-size:15px}
+  .stats div{font-size:26px}
+  .anchos{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.anchos button{flex:none}
+  .anchos>span{flex:none}
+  header{position:static}header .wrap{min-height:54px;padding-top:6px;padding-bottom:6px}header nav{margin-left:0;gap:14px;font-size:14px}.logo{height:30px}
+  .bar .wrap{gap:8px}.bar .seg{flex:1 1 100%}.bar .seg button{flex:1;padding:0 6px;white-space:nowrap}.bar select{flex:1 1 100%}
+  .it .vf{display:none}
+  .fd{max-width:100vw;width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+  .fb{padding:14px 14px 24px}
+}
+
+.mdocs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.mdocs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:600;min-height:40px;font-size:14px}
+.mdocs button[aria-selected=true]{background:var(--dk);color:#fff;border-color:var(--dk)}
+.mon{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.mtx h3{font-size:22px;margin-bottom:10px}
+.mtx h4{font:700 15px Inter;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:18px 0 8px}
+.mnote{background:var(--or2);border-radius:10px;padding:10px 12px;font-size:14px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.steps li{counter-increment:s;position:relative;padding-left:40px;line-height:1.45}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:999px;background:var(--or);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.box{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.box li{background:var(--card);border-radius:8px;padding:8px 12px 8px 34px;position:relative;font-size:15px}
+.box li::before{content:"✓";position:absolute;left:12px;color:var(--or);font-weight:700}
+.mview{position:sticky;top:0}
+.mpage{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;cursor:zoom-in;display:flex;justify-content:center}
+.mpage img{max-width:100%;max-height:calc(94vh - 230px);object-fit:contain;display:block}
+.mnav{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:10px;flex-wrap:wrap}
+.mnav>button{border:1px solid var(--line);background:var(--card);border-radius:999px;width:44px;height:44px;font-size:22px}
+.mnav>button:disabled{opacity:.3}
+.mth{border:2px solid var(--line);border-radius:6px;padding:0;background:#fff;width:52px;height:52px;overflow:hidden}
+.mth img{width:100%;height:100%;object-fit:cover;object-position:top}
+.mth[aria-current=true]{border-color:var(--or)}
+@media(max-width:760px){.mon{grid-template-columns:minmax(0,1fr)}.mview{position:static;order:-1}.mpage img{max-height:none}}
+.boxd{margin:0 0 18px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}.boxd summary{font-weight:700;cursor:pointer;min-height:28px}.boxd .box{margin-top:10px}
+.mhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.mhead h3{font-size:22px}.mhead span{color:var(--mute)}
+.mcard{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}.mcard h4{margin-top:0}
+.mon-b{grid-template-columns:minmax(0,1fr)}
+.mon-b .mview{position:static}
+.mon-b .mpage img{max-height:none;width:100%;max-width:1100px}
+.mon-b .mtx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;align-items:start}
+.mon-b .mtx .mcard{margin:0}.mon-b .mtx>.note,.mon-b .mtx>.mnote{grid-column:1/-1;margin:0}
+.caja{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 auto 18px;max-width:1100px}
+.caja h4,.mpasos h4,.mman h4{font:700 14px Inter;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:0 0 10px}
+.caja .box{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.mon2{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.mpasos .steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.mpasos .steps li{background:var(--card);border-radius:12px;padding:14px 14px 14px 52px}
+.mpasos .steps li::before{left:14px;top:13px}
+.mon2 .mview{position:static}.mon2 .mpage img{max-height:none;width:100%}
+.mact{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.mbtn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);font-size:15px}
+.mbtn:hover{border-color:var(--or)}
+#printArea{display:none}
+@media print{
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block;color:#000;font:12pt/1.4 Inter,Arial,sans-serif}
+  .pr-h{display:flex;gap:16px;align-items:center;border-bottom:2px solid #e35f21;padding-bottom:8px;margin-bottom:10px}.pr-h img{height:32px}
+  #printArea ol{padding-left:20px}#printArea li{margin:4px 0}
+  .pr-p{width:100%;page-break-before:always;display:block}
+  .pr-f{font-size:9pt;color:#555;margin-top:8px}
+}
+@media(max-width:600px){.mact{margin-left:0;width:100%}.mbtn{flex:1;justify-content:center}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><img class="logo" src="img/logo.png" alt="EZKANDA"><span>Accesorios para muebles</span></div>
+  <nav>
+    <a href="https://www.ezkanda.com" target="_blank" rel="noopener">ezkanda.com</a>
+    <a href="#distribucion">Distribución</a>
+    <a href="https://www.youtube.com/@Ezkanda1992" target="_blank" rel="noopener">Vídeos de montaje</a>
+    <button class="cartbtn" id="cartBtn">Pedido · <span id="cartN">0</span></button>
+  </nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">Catálogo técnico online</div>
+    <h1>Más de 30 años creando accesorios y herrajes para muebles</h1>
+    <p>Desde 1992, diseños exclusivos y extraíbles de fácil instalación y desmontaje. Busca por referencia o medida y consulta la ficha técnica, el montaje y los vídeos de cada producto.</p>
+  </div>
+  <div class="stats" id="stats"></div>
+</div></section>
+
+<section class="cats wrap" aria-labelledby="catH"><h2 id="catH">¿Qué estás buscando?</h2><div class="cg" id="cats"></div></section>
+
+<div class="bar" id="bar"><div class="wrap">
+  <input type="search" id="q" placeholder="Busca referencia o producto: RCH80, botellero 30, BA20x70…" aria-label="Buscar">
+  <div class="seg" id="fSerie" role="group" aria-label="Serie"><button data-v="" aria-pressed="true">Todas</button><button data-v="KOSMOS" aria-pressed="false">Kosmos</button><button data-v="CLASSIC" aria-pressed="false">Classic</button></div>
+  <div class="seg" id="fAlt" role="group" aria-label="Altura"><button data-v="" aria-pressed="true">70 y 80</button><button data-v="70" aria-pressed="false">70 cm</button><button data-v="80" aria-pressed="false">80 cm</button></div>
+  <select id="fTipo" aria-label="Tipo de producto"><option value="">Todos los productos</option></select>
+  <div class="anchos" id="fAncho" role="group" aria-label="Ancho de mueble"></div>
+</div></div>
+
+<main class="wrap">
+  <div class="count" id="count">Cargando catálogo…</div>
+  <div class="grid" id="grid"></div>
+  <button class="more" id="more" hidden>Ver más</button>
+</main>
+
+<section class="dist" id="distribucion"><div class="wrap">
+  <div>
+    <h2>Servimos en toda España, Portugal e islas</h2>
+    <p>Fabricamos en Amorebieta (Bizkaia) y llegamos a distribuidores y fabricantes de muebles de toda la península y las islas.</p>
+    <ul><li>España<span>Península</span></li><li>Portugal<span>Continental</span></li><li>Islas Baleares</li><li>Islas Canarias</li></ul>
+  </div>
+  <svg viewBox="0 0 660 690" role="img" aria-label="Mapa de distribución: España, Portugal, Baleares y Canarias">
+    <rect x="4" y="550" width="250" height="135" rx="8" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="5 5"/>
+    <path d="M37.7,123.6L42.2,119.5L46.5,116.8L48.8,115.8L58.8,113.1L61.2,111.8L63.7,112.0L64.2,113.2L65.5,115.8L67.2,117.6L67.5,118.9L63.7,124.4L63.2,126.3L65.2,129.8L65.5,130.8L66.5,131.3L69.2,131.2L74.0,128.9L77.1,127.0L78.3,127.7L87.7,126.7L89.9,127.5L91.4,128.6L96.0,129.8L101.0,130.0L107.1,128.1L109.9,126.3L110.4,124.3L110.6,122.7L111.4,121.7L112.7,121.2L115.0,122.1L118.2,122.9L125.6,123.2L127.1,122.2L129.7,122.5L133.1,124.0L137.0,123.5L139.0,125.2L139.8,127.5L140.0,132.6L139.8,137.7L140.5,139.7L143.2,140.1L147.5,140.1L151.3,141.5L154.2,143.9L155.2,146.4L155.7,148.0L154.2,149.1L152.1,152.7L147.0,157.5L139.5,161.8L133.7,167.1L129.7,173.6L125.0,176.3L123.5,177.7L122.8,179.5L126.1,187.3L127.1,193.3L127.9,200.7L127.3,202.8L127.1,211.1L126.3,213.4L126.4,215.3L127.8,217.4L128.3,219.4L125.9,222.0L121.8,224.9L118.8,227.5L118.0,229.9L118.2,231.5L123.3,236.6L124.3,238.7L123.6,243.8L120.6,252.1L117.8,257.2L117.3,257.7L114.0,259.1L98.6,259.2L94.8,260.3L95.3,261.4L99.0,267.8L102.8,271.3L104.1,272.1L105.4,279.7L111.5,291.9L117.5,293.5L119.7,296.6L119.2,300.8L117.3,305.6L113.7,310.4L109.4,313.8L106.6,317.1L106.4,321.0L105.4,325.9L104.1,329.9L103.8,332.6L114.7,349.2L120.6,348.3L121.5,348.8L120.3,352.7L118.5,357.3L116.2,358.2L111.1,359.6L106.1,365.6L102.1,372.8L99.1,376.4L96.3,384.9L96.7,388.5L98.0,394.3L100.8,409.3L96.8,409.9L81.1,419.7L76.3,419.7L67.2,415.4L51.3,414.0L46.0,412.7L39.6,415.5L34.6,415.4L30.5,419.1L27.7,418.0L31.0,410.0L36.1,394.2L35.9,384.5L37.1,376.0L35.8,367.7L33.1,362.5L36.6,349.0L36.3,342.0L33.1,333.2L42.9,334.6L39.7,331.0L36.8,329.0L33.9,329.4L31.5,329.3L23.2,332.7L19.1,333.8L17.7,333.1L18.2,327.7L16.1,320.6L19.4,318.8L23.4,318.2L26.7,315.2L28.6,311.8L27.5,305.8L30.5,300.1L37.1,295.3L33.6,296.0L29.6,299.1L23.4,309.9L21.4,315.4L15.9,317.2L11.1,318.1L8.8,317.5L5.8,316.1L5.5,312.1L5.8,308.9L7.8,302.4L8.5,293.2L11.4,285.1L11.1,282.9L10.3,279.7L12.9,276.6L16.1,274.5L20.7,267.4L27.3,250.7L35.1,233.0L34.4,230.8L32.8,229.3L33.4,224.5L38.1,203.7L39.9,200.9L42.1,194.8L42.5,185.0L43.4,178.2L43.2,174.8L42.5,170.7L39.6,162.9L36.6,146.4L36.3,140.8L38.7,138.1L34.6,137.7L32.8,134.1L33.1,130.1L37.7,123.6Z" fill="#f29a5e"/><path d="M514.5,319.7L513.5,320.4L510.5,319.7L505.9,319.7L505.7,317.3L506.4,315.6L507.2,313.9L510.0,317.3L514.5,317.9L514.5,319.7ZM585.8,252.6L590.2,254.6L594.9,252.8L597.4,253.3L599.8,254.3L600.3,258.1L598.2,262.4L595.2,266.7L592.6,271.4L590.4,276.8L586.3,280.0L582.5,281.9L574.5,277.9L569.9,276.9L568.6,275.4L567.4,269.4L565.4,267.5L562.3,266.7L559.6,268.1L556.2,271.4L554.2,268.1L551.4,267.6L550.2,265.6L550.2,263.2L569.2,248.8L574.7,245.5L586.4,241.8L588.3,242.3L586.8,244.6L586.8,245.5L588.3,246.6L587.9,248.3L586.4,249.8L585.8,252.6ZM638.6,249.5L637.7,250.2L623.7,243.2L619.0,242.5L617.9,241.5L618.0,237.8L618.4,236.3L627.8,235.5L635.4,238.0L639.6,245.0L639.9,246.2L638.6,249.5ZM507.7,304.9L506.0,308.5L499.1,307.3L497.4,305.7L498.9,301.6L501.1,301.0L501.1,298.1L503.2,295.1L513.1,292.7L515.5,294.8L516.0,297.7L510.0,304.1L507.7,304.9ZM358.8,35.5L358.9,37.6L360.6,40.5L362.6,41.6L366.5,43.0L369.5,43.2L373.6,44.0L376.5,45.6L376.6,48.1L375.8,51.1L374.1,53.7L373.2,55.7L374.1,56.9L375.6,57.8L377.1,58.0L378.3,57.7L379.1,56.2L380.6,54.2L381.4,54.0L381.4,55.0L382.1,56.4L387.2,58.8L398.3,63.0L402.6,63.1L406.2,63.7L407.2,65.4L414.4,72.1L416.0,71.9L419.2,72.0L423.0,71.5L425.6,70.2L427.4,70.4L429.4,71.8L431.7,72.8L434.9,75.0L437.5,77.7L439.3,78.7L450.4,76.8L452.9,78.5L455.6,78.5L458.5,78.0L465.0,78.9L470.3,78.7L470.8,77.9L471.3,72.0L472.1,69.8L473.3,69.3L476.4,69.7L487.7,73.2L492.3,75.4L496.8,77.2L500.7,77.4L503.2,78.6L506.8,84.3L506.4,87.1L506.5,88.1L507.0,90.1L506.8,92.3L507.8,93.8L509.5,94.0L511.8,93.5L514.1,92.6L518.4,90.2L519.6,89.8L526.7,92.6L529.8,94.4L531.0,96.5L532.5,98.5L534.6,98.8L537.6,96.8L542.4,94.7L550.4,96.6L559.3,99.3L563.1,99.6L563.3,98.2L563.9,96.4L565.4,95.5L567.6,95.2L570.7,94.3L574.2,92.6L577.7,92.0L581.5,93.1L586.1,94.2L588.9,94.2L590.1,97.9L592.4,99.4L593.2,102.6L589.3,104.4L586.8,104.6L586.1,110.2L587.1,111.9L589.4,113.3L590.1,115.0L590.6,123.3L585.9,128.3L579.3,134.0L547.4,152.0L539.8,160.7L537.0,162.7L513.3,168.2L496.6,174.2L488.6,176.3L478.7,186.5L474.1,190.6L477.9,191.8L482.2,196.7L480.7,198.9L474.4,202.2L471.6,203.2L470.1,202.7L468.6,203.1L458.0,220.8L448.4,233.7L443.1,239.2L437.8,247.4L426.3,268.9L426.1,275.0L431.9,296.3L435.0,301.9L439.7,306.6L448.4,310.5L450.4,314.5L447.4,318.2L438.8,324.9L423.8,333.9L417.3,340.9L416.0,347.8L411.5,350.9L409.9,360.5L407.2,366.9L406.6,369.0L403.8,373.9L403.4,377.3L408.1,382.2L405.7,384.3L403.4,385.2L398.1,385.7L380.3,386.4L365.9,396.8L358.6,406.0L352.1,423.2L344.2,433.4L340.7,435.3L335.3,430.8L328.5,430.1L321.9,431.7L318.5,435.1L313.1,437.1L307.8,435.4L296.5,434.5L291.4,434.7L283.5,437.5L276.7,435.6L265.3,434.7L240.4,436.9L237.5,438.0L234.3,442.3L226.4,449.6L214.5,449.9L203.5,454.6L200.9,457.6L196.3,465.8L194.8,471.9L194.0,472.0L192.8,470.5L191.0,470.9L190.1,475.6L186.0,477.7L182.7,478.4L174.3,474.7L167.3,469.1L163.7,468.7L157.7,460.0L155.1,454.4L153.2,448.4L153.6,446.1L153.1,444.2L147.8,441.8L146.5,436.2L150.4,429.2L153.6,426.0L155.6,425.2L150.8,425.5L147.3,430.1L142.8,422.7L124.8,408.3L125.9,405.1L125.8,403.2L122.8,407.1L120.6,408.1L111.4,407.5L100.8,409.3L98.0,394.3L96.7,388.5L96.3,384.9L99.1,376.4L102.1,372.8L106.1,365.6L111.1,359.6L116.2,358.2L118.5,357.3L120.3,352.7L121.5,348.8L120.6,348.3L114.7,349.2L103.8,332.6L104.1,329.9L105.4,325.9L106.4,321.0L106.6,317.1L109.4,313.8L113.7,310.4L117.3,305.6L119.2,300.8L119.7,296.6L117.5,293.5L111.5,291.9L105.4,279.7L104.1,272.1L102.8,271.3L99.0,267.8L95.3,261.4L94.8,260.3L98.6,259.2L114.0,259.1L117.3,257.7L117.8,257.2L120.6,252.1L123.6,243.8L124.3,238.7L123.3,236.6L118.2,231.5L118.0,229.9L118.8,227.5L121.8,224.9L125.9,222.0L128.3,219.4L127.8,217.4L126.4,215.3L126.3,213.4L127.1,211.1L127.3,202.8L127.9,200.7L127.1,193.3L126.1,187.3L122.8,179.5L123.5,177.7L125.0,176.3L129.7,173.6L133.7,167.1L139.5,161.8L147.0,157.5L152.1,152.7L154.2,149.1L155.7,148.0L155.2,146.4L154.2,143.9L151.3,141.5L147.5,140.1L143.2,140.1L140.5,139.7L139.8,137.7L140.0,132.6L139.8,127.5L139.0,125.2L137.0,123.5L133.1,124.0L129.7,122.5L127.1,122.2L125.6,123.2L118.2,122.9L115.0,122.1L112.7,121.2L111.4,121.7L110.6,122.7L110.4,124.3L109.9,126.3L107.1,128.1L101.0,130.0L96.0,129.8L91.4,128.6L89.9,127.5L87.7,126.7L78.3,127.7L77.1,127.0L74.0,128.9L69.2,131.2L66.5,131.3L65.5,130.8L65.2,129.8L63.2,126.3L63.7,124.4L67.5,118.9L67.2,117.6L65.5,115.8L64.2,113.2L63.7,112.0L61.2,111.8L58.8,113.1L48.8,115.8L46.5,116.8L42.2,119.5L37.7,123.6L34.4,124.4L33.1,123.1L32.8,113.7L38.1,107.4L41.7,103.6L40.1,102.8L36.1,102.9L36.3,99.9L38.2,98.6L40.1,95.3L37.9,93.9L36.3,91.8L36.3,86.3L36.8,84.0L36.3,81.6L28.2,84.9L26.0,84.4L26.0,80.2L30.5,74.0L31.0,72.1L25.7,71.2L21.7,68.0L19.4,65.3L16.7,61.4L16.7,57.8L19.4,49.6L23.2,47.1L26.5,45.6L33.4,39.9L42.9,41.0L48.8,39.8L54.1,36.9L57.3,36.2L62.1,33.7L61.9,30.2L60.3,27.6L61.7,25.2L67.2,22.2L73.3,18.4L80.3,17.6L87.4,14.1L92.2,16.4L96.3,15.6L101.1,18.2L107.4,24.3L116.7,26.8L124.1,24.8L137.0,24.5L143.6,25.2L155.2,23.8L161.9,24.3L172.4,21.3L180.9,25.0L196.9,26.8L206.5,29.9L233.3,35.0L243.1,35.1L256.7,32.2L262.5,30.0L267.7,31.4L275.5,28.9L279.3,29.3L284.1,32.9L301.3,37.7L305.8,33.7L309.1,32.7L321.4,35.2L333.8,40.3L340.2,40.6L349.7,39.3L357.3,36.0L358.8,35.5Z" fill="var(--or)"/><path d="M100.3,627.3L96.5,640.9L92.9,646.3L90.7,648.1L85.4,649.5L79.1,641.0L76.0,632.4L74.2,629.7L77.0,627.5L81.1,627.8L90.1,626.0L91.9,625.3L101.0,616.5L110.1,615.5L110.2,618.3L100.3,627.3ZM220.8,595.3L217.6,599.2L214.2,597.9L215.8,589.2L217.3,586.6L223.7,582.9L229.0,581.3L230.5,577.4L232.4,575.8L234.2,578.2L232.7,580.9L231.7,589.7L228.0,592.4L220.8,595.3ZM198.6,639.9L192.3,646.6L186.0,645.1L185.0,643.9L191.3,642.3L196.9,637.0L200.6,625.6L206.4,613.0L207.5,607.6L209.7,605.5L212.8,605.3L214.2,605.7L215.6,608.5L215.6,614.9L214.0,625.5L211.0,634.8L198.6,639.9ZM143.3,641.1L143.0,645.8L144.0,650.4L143.8,657.6L141.7,661.3L135.9,665.2L131.6,664.5L129.1,663.0L124.6,656.7L124.5,650.4L128.6,646.1L130.3,640.8L140.8,641.7L141.8,640.8L142.5,640.5L143.3,641.1ZM61.3,648.7L59.4,649.2L57.1,647.7L54.8,643.0L56.5,639.4L57.8,637.8L59.9,638.1L63.7,640.7L65.1,643.3L65.1,645.0L61.3,648.7ZM29.0,661.4L24.5,671.2L18.9,667.6L17.6,666.3L16.4,664.3L21.9,663.9L27.3,659.0L29.0,661.4ZM31.5,620.4L30.3,620.9L29.2,616.1L23.7,604.5L27.0,599.3L33.1,599.2L35.6,602.8L36.4,606.5L35.3,608.7L35.6,613.1L34.9,615.9L31.5,620.4Z" fill="var(--or)"/>
+    <circle cx="316" cy="47" r="9" fill="#fff" stroke="#16171a" stroke-width="4"/>
+    <text x="330" y="30" style="font-size:16px">EZKANDA · Bizkaia</text>
+    <text x="270" y="270" style="fill:#fff">ESPAÑA</text>
+    <text x="30" y="255" transform="rotate(-80 62 265)" style="fill:#fff">PORTUGAL</text>
+    <text x="520" y="345">BALEARES</text>
+    <text x="70" y="572">CANARIAS</text>
+  </svg>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b>EZKANDA</b> · Accesorios extraíbles para muebles<br>Parque Empresarial Inbisa, Pab. 15-B · 48340 Amorebieta (Bizkaia)</div>
+  <div>Tel. 94 630 90 23 · <a href="mailto:ezkanda@ezkanda.com">ezkanda@ezkanda.com</a><br>Precios, descuentos y portes según las condiciones de cada cliente.</div>
+</div></footer>
+
+<dialog id="dFicha" class="fd" aria-labelledby="fRef"><div class="dh"><div class="t"><h2 id="fRef"></h2><div id="fSub"></div></div><div class="buy" id="fBuy"></div><button class="x" data-close aria-label="Cerrar">×</button></div><div class="tabs" role="tablist" id="fTabs"></div><div class="fb" id="fBody"></div></dialog>
+<dialog id="dZoom" aria-label="Imagen ampliada"><div class="st" id="zSt"><img id="zIm" alt=""></div><div class="zb"><button id="zOut" aria-label="Reducir">−</button><button id="zIn" aria-label="Ampliar">+</button><button id="zRe" aria-label="Ajustar">⤢</button><button data-close aria-label="Cerrar">×</button></div><div class="zh">Rueda o pellizco para ampliar · arrastra para mover · doble clic para acercar</div></dialog>
+<dialog id="dCart"><div class="dh"><h2>Tu pedido</h2><button class="x" data-close aria-label="Cerrar">×</button></div><div class="pad" id="cBody"></div></dialog>
+
+<script>
+{
+const EMAIL = 'ezkanda@ezkanda.com';
+const PEDIDOS = false; // fase 1: solo consulta. Poner true para activar carrito y pedidos.
+if (!PEDIDOS) document.documentElement.classList.add('noped');
+const info = p => `mailto:${EMAIL}?subject=${encodeURIComponent('Consulta ' + p.ref)}&body=${encodeURIComponent('Hola, quería información sobre la referencia ' + p.ref + ' (' + name(p) + ').\n\n')}`;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur = n => n == null ? 'Consultar' : n.toLocaleString('es-ES', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' €';
+const nrm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'');
+let P = [], byRef = {}, view = [], shown = 0, f = {serie:'', alt:'', tipo:'', q:'', ancho:''};
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem('ezk_cart') || '{}'); } catch (e) {}
+const save = () => { try { localStorage.setItem('ezk_cart', JSON.stringify(cart)); } catch (e) {} paintN(); };
+
+function name(p){ return p.desc || [p.grupo || p.familia, p.attrs].filter(Boolean).join(' · ') || p.tipo; }
+function img(p){ return 'img/' + (p.foto || p.ims[0] || 'logo.png'); }
+
+fetch('products.json').then(r => r.json()).then(rows => {
+  P = rows.map(r => ({ref:r[0], serie:r[1], alt:r[2], familia:r[3], grupo:r[4], acabado:r[5], attrs:r[6], desc:r[7], precio:r[8], pag:r[9], ficha:r[10], ims:r[11], tp:r[12], tipo:r[13], man:r[14] || [], foto:r[15] || ''}));
+  P.forEach(p => { p.ancho = anchoDe(p); });
+  P.forEach(p => { p.key = nrm([p.ref, p.desc, p.grupo, p.familia, p.attrs, p.acabado, p.tipo, p.serie].join(' ')); byRef[p.ref] = p; });
+  const tipos = [...new Set(P.map(p => p.tipo))].sort((a,b) => a.localeCompare(b,'es'));
+  $('#fTipo').insertAdjacentHTML('beforeend', tipos.map(t => `<option>${esc(t)}</option>`).join(''));
+  paintCats(tipos);
+  $('#stats').innerHTML = [[P.length.toLocaleString('es-ES'),'referencias'],[new Set(P.flatMap(p=>p.ims)).size,'páginas técnicas'],['2','series']].map(([a,b]) => `<div>${a}<span>${b}</span></div>`).join('');
+  for (const k of Object.keys(cart)) if (!byRef[k]) delete cart[k];
+  paintN(); apply();
+}).catch(() => { $('#count').textContent = 'No se pudo cargar el catálogo.'; });
+
+function anchoDe(p){
+  if (p.tipo === 'Accesorios y recambios') return '';
+  let m = p.ref.match(/(\d{2})(?:\.\d)?\s*x\s*(?:70|80)/i);
+  if (!m && p.tipo === 'Rinconeros') m = p.ref.match(/[ID](\d{2})\b/);
+  if (!m) m = p.ref.match(/^[A-Z]+(\d{2})(?:\.\d)?(?=\s|$|[A-Z]{1,3}(\s|$)|CJ)/i);
+  return m ? m[1] : '';
+}
+function paintCats(tipos){
+  const ORDEN = ['Botelleros','Paneros','Verduleros','Rinconeros','Cestos multiusos','Tolvas','Sobre cajón','Fondo reducido','Tornos y bajo fregadero','Bastidores','Accesorios y recambios'];
+  const T = ORDEN.filter(t => tipos.includes(t)).concat(tipos.filter(t => !ORDEN.includes(t)));
+  $('#cats').innerHTML = T.map(t => {
+    const ps = P.filter(p => p.tipo === t), pic = ps.find(p => p.foto) || ps.find(p => p.ims.length) || ps[0];
+    return `<button data-cat="${esc(t)}" aria-pressed="false"><img loading="lazy" src="${esc(img(pic))}" alt=""><b>${esc(t)}</b><span>${ps.length} referencias</span></button>`;
+  }).join('');
+}
+function paintAnchos(base){
+  const all = [...new Set(P.map(p => p.ancho).filter(Boolean))].sort((a,b) => a - b);
+  const have = new Set(base.map(p => p.ancho));
+  $('#fAncho').innerHTML = `<span>Ancho de mueble (cm):</span><button data-w="" aria-pressed="${!f.ancho}">Todos</button>` +
+    all.map(w => `<button data-w="${w}" aria-pressed="${f.ancho === w}" ${have.has(w) ? '' : 'disabled'}>${w}</button>`).join('');
+}
+
+function apply(){
+  const q = nrm(f.q);
+  const base = P.filter(p => (!f.serie || p.serie === f.serie) && (!f.alt || p.alt === f.alt) && (!f.tipo || p.tipo === f.tipo) && (!q || p.key.includes(q)));
+  view = base.filter(p => !f.ancho || p.ancho === f.ancho);
+  paintAnchos(base);
+  document.querySelectorAll('#cats button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === f.tipo));
+  shown = 0; $('#grid').innerHTML = ''; more();
+}
+function card(p){
+  const inC = cart[p.ref];
+  return `<article class="it">
+    <button class="ph" data-f="${esc(p.ref)}" aria-label="Ver ficha ${esc(p.ref)}"><img loading="lazy" class="${p.foto || !p.ims[0] ? 'f' : ''}" src="${esc(img(p))}" alt=""></button>
+    <div class="bd">
+      <button class="ref" data-f="${esc(p.ref)}">${esc(p.ref)}</button>
+      <div class="nm">${esc(name(p))}</div>
+      <div class="tags"><span class="tag s">${esc(p.serie)} ${esc(p.alt)}</span>${p.acabado ? `<span class="tag">${esc(p.acabado)}</span>` : ''}${p.desc && p.attrs ? `<span class="tag">${esc(p.attrs)}</span>` : ''}</div>
+      <div class="buy">${PEDIDOS ? '' : `<button class="vf" data-f="${esc(p.ref)}">Ver ficha</button>`}
+        <input class="qty" type="number" min="1" value="1" aria-label="Cantidad ${esc(p.ref)}">
+        <button class="add${inC ? ' ok' : ''}" data-a="${esc(p.ref)}">${inC ? 'En pedido (' + inC + ')' : 'Añadir'}</button></div>
+    </div></article>`;
+}
+function more(){
+  const next = view.slice(shown, shown + 48); shown += next.length;
+  $('#grid').insertAdjacentHTML('beforeend', next.map(card).join(''));
+  $('#count').textContent = view.length ? `${view.length.toLocaleString('es-ES')} referencias` : 'Ninguna referencia coincide con la búsqueda.';
+  $('#more').hidden = shown >= view.length;
+}
+function addTo(ref, n){ n = Math.max(1, parseInt(n) || 1); cart[ref] = (cart[ref] || 0) + n; save(); }
+function paintN(){
+  $('#cartN').textContent = Object.values(cart).reduce((a,b) => a + b, 0);
+  document.querySelectorAll('button.add[data-a]').forEach(btn => {
+    const n = cart[btn.dataset.a], one = btn.hasAttribute('data-q1');
+    btn.classList.toggle('ok', !!n);
+    btn.textContent = one ? (n ? '✓' : '+') : (n ? `En pedido (${n})` : 'Añadir');
+  });
+}
+
+// Vídeos de YouTube por familia de referencia: [expresión de referencia, id del vídeo]
+const VIDEOS = [];
+const YT = 'https://www.youtube.com/@Ezkanda1992';
+let FP = null, FTAB = 'res';
+function videoOf(p){ const v = VIDEOS.find(([re]) => new RegExp(re, 'i').test(p.ref)); return v ? v[1] : ''; }
+let MON = {};
+fetch('montaje.json').then(r => r.json()).then(j => { MON = j; }).catch(() => {});
+const docKey = i => i.replace(/\.jpg$/, '').replace(/^(i-.+)-\d+$/, '$1');
+function docsDe(p){
+  let ims = p.man.slice();
+  if (p.serie === 'KOSMOS' && ims.some(i => i.startsWith('i-K-'))) ims = ims.filter(i => !/^m-\d/.test(i));
+  const D = [];
+  ims.forEach(i => { const k = docKey(i); let d = D.find(x => x.k === k); if (!d) D.push(d = {k, pages:[], ...(MON[k] || {t:'', p:[], z:[], n:''})}); d.pages.push(i); });
+  const rank = k => k.startsWith('m-rinconero') ? 3 : k.startsWith('m-') ? 2 : k.startsWith('i-D-') ? 1 : 0;
+  return D.sort((a,b) => rank(a.k) - rank(b.k));
+}
+function montajeDe(p){
+  const D = docsDe(p);
+  const pasosDoc = D.reduce((a,d) => (d.p || []).length > (a ? a.p.length : 0) ? d : a, null);
+  return {
+    pasos: pasosDoc ? pasosDoc.p : [],
+    piezas: (D.find(d => d.z && d.z.length) || {}).z || [],
+    notas: D.map(d => d.n).filter(Boolean),
+    pages: D.flatMap(d => d.pages)
+  };
+}
+function piezasDe(p){ return montajeDe(p).piezas; }
+let MDOC = 0, MPAG = 0;
+const MLAYOUT = (location.hash.match(/montaje=([ab])/) || [,'b'])[1];
+function printMontaje(p){
+  const M = montajeDe(p);
+  let pa = $('#printArea'); if (!pa) { pa = document.createElement('div'); pa.id = 'printArea'; document.body.appendChild(pa); }
+  pa.innerHTML = `<div class="pr-h"><img src="img/logo.png" alt="EZKANDA"><div><b>Montaje de ${esc(p.ref)}</b><br>${esc(name(p))}</div></div>
+    ${M.pasos.length ? `<h3>Pasos de montaje</h3><ol>${M.pasos.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
+    ${M.notas.map(n => `<p>${esc(n)}</p>`).join('')}
+    ${M.pages.map(i => `<img class="pr-p" src="img/${esc(i)}" alt="">`).join('')}
+    <p class="pr-f">EZKANDA · ezkanda@ezkanda.com · Tel. 94 630 90 23</p>`;
+  const imgs = [...pa.querySelectorAll('img')];
+  Promise.all(imgs.map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))).then(() => window.print());
+}
+function montajeHTML(p){
+  const M = montajeDe(p); if (MPAG >= M.pages.length) MPAG = 0;
+  const guia = /GB/.test(p.ref) ? ' · guía Blum (GB)' : /GE/.test(p.ref) ? ' · guía Ezkanda (GE)' : '';
+  const viewer = `<div class="mview">
+      <div class="mpage"><img id="mImg" src="img/${esc(M.pages[MPAG])}" alt="Manual de montaje, página ${MPAG+1}"><span class="hint">Clic para ampliar</span></div>
+      ${M.pages.length > 1 ? `<div class="mnav"><button data-mpag="${MPAG-1}" ${MPAG===0?'disabled':''} aria-label="Página anterior">‹</button>
+        ${M.pages.map((x,i) => `<button class="mth" data-mpag="${i}" aria-current="${i===MPAG}" aria-label="Página ${i+1}"><img src="img/${esc(x)}" alt=""></button>`).join('')}
+        <button data-mpag="${MPAG+1}" ${MPAG===M.pages.length-1?'disabled':''} aria-label="Página siguiente">›</button></div>` : ''}
+      <p class="note" style="text-align:center">Manual de montaje · página ${MPAG+1} de ${M.pages.length}</p>
+    </div>`;
+  const info = M.pasos.length ? `<section class="mpasos"><h4>Pasos de montaje</h4><ol class="steps">${M.pasos.map(s => `<li>${esc(s)}</li>`).join('')}</ol></section>` : '';
+  const pie = `${M.notas.map(n => `<p class="mnote">${esc(n)}</p>`).join('')}<p class="note">¿Dudas con el montaje? <a href="${YT}" target="_blank" rel="noopener">Vídeos de montaje</a> · <a href="mailto:${EMAIL}?subject=${encodeURIComponent('Montaje ' + p.ref)}" target="_top">Escríbenos</a></p>`;
+  const pdf = 'pdf/montaje_' + docsDe(p).map(d => d.k).join('+').replace(/[^A-Za-z0-9]+/g, '_') + '.pdf';
+  return `<div class="mon2"><div class="mhead"><h3>Montaje de ${esc(p.ref)}</h3><span>${p.ancho ? `Mueble de ${esc(p.ancho)}×${esc(p.alt)} cm` : `Mueble de ${esc(p.alt)} cm de alto`}${guia}</span><div class="mact"><button class="mbtn" id="mPrint">🖨 Imprimir</button><a class="mbtn" id="mPdf" href="${esc(pdf)}" download="Montaje_${esc(p.ref.replace(/[^A-Za-z0-9.]+/g, '_'))}.pdf" target="_blank" rel="noopener">⬇ Descargar PDF</a></div></div>
+    ${info}<div class="mman"><h4>Manual de montaje</h4>${viewer}</div>${pie}</div>`;
+}
+function ficha(ref, tab){
+  const p = byRef[ref]; if (!p) return;
+  FP = p; FTAB = tab || 'res'; MDOC = 0; MPAG = 0;
+  $('#fRef').textContent = p.ref;
+  $('#fSub').textContent = name(p);
+  $('#fBuy').innerHTML = PEDIDOS ? `<input class="qty" type="number" min="1" value="1" aria-label="Cantidad"><button class="add" data-a="${esc(p.ref)}">Añadir</button>` : `<a class="vf" href="${esc(info(p))}" target="_top">Pedir información</a>`;
+  const T = [['res','Resumen'],['tec','Ficha técnica', p.ims.length],['mon','Montaje', docsDe(p).flatMap(d => d.pages).length],['vid','Vídeo']];
+  $('#fTabs').innerHTML = T.map(([k,l,n]) => `<button role="tab" data-tab="${k}" aria-selected="${k===FTAB}">${l}${n ? `<span>${n}</span>` : ''}</button>`).join('');
+  paintTab();
+  if (!$('#dFicha').open) $('#dFicha').showModal();
+  $('#fBody').scrollTop = 0; paintN();
+}
+function paintTab(){
+  const p = FP, B = $('#fBody');
+  $('#fTabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === FTAB));
+  if (FTAB === 'res') {
+    const sib = P.filter(x => x.ficha && x.ficha === p.ficha && x.serie === p.serie && x.alt === p.alt);
+    const main = p.foto || p.ims[0] || 'logo.png', vid = videoOf(p);
+    const D = [['Referencia', p.ref], ['Producto', name(p)], ['Serie', p.serie], ['Mueble', p.alt ? p.alt + ' cm de alto' : ''], ['Acabado', p.acabado], ['Detalle', p.attrs], ['Catálogo técnico', p.ficha || p.pag ? 'pág. ' + (p.ficha || p.pag) : '']].filter(x => x[1]);
+    B.innerHTML = `<div class="res">
+      <div><div class="hero-im" id="hIm"><img src="img/${esc(main)}" alt="${esc(name(p))}"><span class="hint">Pasa el ratón para ver el detalle · clic para pantalla completa</span></div></div>
+      <div>
+        <dl class="dl">${D.map(([a,b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+        <div class="go">
+          <button data-tab="tec">Plano y medidas<span>${p.ims.length ? p.ims.length + ' pág. del catálogo' : 'No disponible'}</span></button>
+          <button data-tab="mon">Montaje<span>${p.man.length ? 'Instrucciones paso a paso' : 'Consultar'}</span></button>
+          <button data-tab="vid">Vídeo<span>Ver aquí</span></button>
+        </div>
+        ${sib.length > 1 ? `<h3 style="font-size:17px;margin:0 0 6px">Otras medidas y acabados</h3>
+        <table><thead><tr><th>Referencia</th><th>Detalle</th><th></th></tr></thead><tbody>
+        ${sib.map(s => `<tr><td>${s.ref === p.ref ? `<b>${esc(s.ref)}</b>` : `<button class="lnk" data-f="${esc(s.ref)}">${esc(s.ref)}</button>`}</td><td>${esc([s.acabado, s.attrs].filter(Boolean).join(' · '))}</td><td><button class="add" data-a="${esc(s.ref)}" data-q1>+</button></td></tr>`).join('')}
+        </tbody></table>` : ''}
+      </div></div>`;
+  } else if (FTAB === 'tec') {
+    const pz = piezasDe(p);
+    const caja = pz.length ? `<section class="caja"><h4>Contenido de la caja</h4><ul class="box">${pz.map(s => `<li>${esc(s)}</li>`).join('')}</ul></section>` : '';
+    B.innerHTML = p.ims.length ? caja + `<div class="gal">${p.ims.map(i => `<img loading="lazy" src="img/${esc(i)}" alt="Ficha técnica ${esc(p.ref)}">`).join('')}</div><p class="note">Páginas ${esc(p.ficha || p.pag)} del catálogo técnico.</p>`
+      : caja + `<div class="empty">Esta referencia no tiene plano en el catálogo técnico. Pídenoslo en <a href="mailto:${EMAIL}">${EMAIL}</a>.</div>`;
+  } else if (FTAB === 'mon') {
+    B.innerHTML = p.man.length ? montajeHTML(p)
+      : `<div class="empty">Aún no tenemos instrucciones de montaje en la web para esta referencia. Mira los vídeos en <a href="${YT}" target="_blank" rel="noopener">nuestro canal de YouTube</a> o escríbenos a <a href="mailto:${EMAIL}">${EMAIL}</a>.</div>`;
+  } else {
+    const v = videoOf(p);
+    B.innerHTML = v ? `<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${esc(v)}" title="Vídeo ${esc(p.ref)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><p class="note"><a href="${YT}" target="_blank" rel="noopener">Más vídeos en nuestro canal de YouTube</a></p>`
+      : `<iframe class="vid" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUxjZRdc91Ud3yjhTSC2wokg" title="Vídeos de EZKANDA" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><p class="note">Vídeos de producto y montaje de EZKANDA. Usa la lista del reproductor para elegir otro vídeo. <a href="${YT}" target="_blank" rel="noopener">Abrir el canal en YouTube</a></p>`;
+  }
+  B.scrollTop = 0;
+}
+
+function orderText(d, no){
+  const L = Object.entries(cart).map(([r,n]) => `${n} x ${r} — ${name(byRef[r])}`);
+  return `PEDIDO WEB ${no}\n\nCliente: ${d.empresa}\nCIF: ${d.cif}\nContacto: ${d.contacto}\nEmail: ${d.email}\nTeléfono: ${d.tel}\nDirección de entrega: ${d.dir}\nSu referencia: ${d.suref}\n\n${L.join('\n')}\n\nObservaciones: ${d.obs || '-'}`;
+}
+let draft = {};
+try { draft = JSON.parse(localStorage.getItem('ezk_cli') || '{}'); } catch (e) {}
+function paintCart(){
+  const rows = Object.entries(cart);
+  if (!rows.length) { $('#cBody').innerHTML = '<p>El pedido está vacío. Añade referencias desde el catálogo.</p>'; return; }
+  const F = [['empresa','Empresa',1],['cif','CIF / NIF',1],['contacto','Persona de contacto',1],['email','Email',1,'email'],['tel','Teléfono',1,'tel'],['suref','Su referencia de pedido',0],['dir','Dirección de entrega',1,'text','w'],['obs','Observaciones',0,'area','w']];
+  $('#cBody').innerHTML = `<table class="cartl"><thead><tr><th>Referencia</th><th>Cant.</th><th></th></tr></thead><tbody>
+    ${rows.map(([r,n]) => `<tr><td><b>${esc(r)}</b><div class="note">${esc(name(byRef[r]))}</div></td>
+      <td><input class="qty" type="number" min="1" value="${n}" data-c="${esc(r)}" aria-label="Cantidad ${esc(r)}"></td>
+      <td><button class="rm" data-rm="${esc(r)}" aria-label="Quitar ${esc(r)}">✕</button></td></tr>`).join('')}
+    </tbody></table>
+    <p class="note">EZKANDA te confirmará el pedido con tus precios, descuentos y portes habituales.</p>
+    <form id="fo">${F.map(([k,l,req,t,w]) => `<label class="${w||''}">${l}${req?' *':''}${t==='area' ? `<textarea id="c_${k}" rows="3">${esc(draft[k])}</textarea>` : `<input id="c_${k}" type="${t||'text'}" ${req?'required':''} value="${esc(draft[k])}">`}</label>`).join('')}
+    <button class="send">Enviar pedido</button></form>`;
+}
+function sent(d){
+  const now = new Date(), z = n => String(n).padStart(2,'0');
+  const no = `W${now.getFullYear()}${z(now.getMonth()+1)}${z(now.getDate())}-${z(now.getHours())}${z(now.getMinutes())}`;
+  const txt = orderText(d, no);
+  const mail = `mailto:${EMAIL}?subject=${encodeURIComponent('Pedido web ' + no + ' · ' + d.empresa)}&body=${encodeURIComponent(txt)}`;
+  $('#cBody').innerHTML = `<h3 style="font-size:22px">Pedido ${esc(no)} preparado</h3>
+    <p>Pulsa <b>Enviar por email</b> para mandarlo a ${esc(EMAIL)} desde tu correo. Si no se abre tu correo, copia el pedido y envíalo a esa dirección.</p>
+    <div class="row"><a class="btn p" href="${esc(mail)}" target="_top">Enviar por email</a><button class="btn" id="cp">Copiar pedido</button><button class="btn" id="nw">Nuevo pedido</button></div>
+    <pre class="ord" id="ot">${esc(txt)}</pre>`;
+}
+
+
+// --- visor: giro al pasar el ratón y zoom a pantalla completa ---
+const Z = {s:1, x:0, y:0, pts:new Map(), d0:0, s0:1};
+function zApply(){ $('#zIm').style.transform = `translate(${Z.x}px,${Z.y}px) scale(${Z.s})`; }
+function zSet(s, cx, cy){
+  s = Math.min(8, Math.max(1, s));
+  const r = $('#zSt').getBoundingClientRect(), ox = (cx ?? r.left + r.width/2) - (r.left + r.width/2), oy = (cy ?? r.top + r.height/2) - (r.top + r.height/2);
+  Z.x = ox - (ox - Z.x) * s / Z.s; Z.y = oy - (oy - Z.y) * s / Z.s; Z.s = s;
+  if (s === 1) { Z.x = 0; Z.y = 0; }
+  zApply();
+}
+function zoomOpen(src){ $('#zIm').src = src; Z.s = 1; Z.x = 0; Z.y = 0; zApply(); $('#dZoom').showModal(); }
+document.addEventListener('pointermove', e => {
+  const h = e.target.closest?.('#hIm'); if (!h || e.pointerType !== 'mouse') return;
+  const r = h.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+  h.classList.add('on'); h.querySelector('img').style.transformOrigin = `${(px + .5) * 100}% ${(py + .5) * 100}%`;
+});
+document.addEventListener('pointerout', e => { const h = e.target.closest?.('#hIm'); if (h && !h.contains(e.relatedTarget)) h.classList.remove('on'); });
+// Descarga del PDF: en la web normal el enlace funciona solo; dentro del visor de Claude se usa su función de descargas.
+document.addEventListener('click', async e => {
+  const a = e.target.closest('#mPdf'); if (!a || !window.claude || typeof window.claude.use !== 'function') return;
+  e.preventDefault();
+  try {
+    const dl = await window.claude.use('downloads');
+    if (!dl) { a.textContent = 'Usa Imprimir → Guardar como PDF'; return; }
+    const blob = await (await fetch(a.getAttribute('href'))).blob();
+    await dl.save({filename: a.getAttribute('download'), data: blob});
+  } catch (err) { if (!err || err.code !== 'declined') a.textContent = 'Usa Imprimir → Guardar como PDF'; }
+});
+
+document.addEventListener('click', e => {
+  const h = e.target.closest('#hIm, .gal img, .mpage'); if (!h) return;
+  zoomOpen((h.tagName === 'IMG' ? h : h.querySelector('img')).src);
+});
+$('#zIn').onclick = () => zSet(Z.s * 1.5); $('#zOut').onclick = () => zSet(Z.s / 1.5); $('#zRe').onclick = () => zSet(1);
+const st = $('#zSt');
+st.addEventListener('wheel', e => { e.preventDefault(); zSet(Z.s * (e.deltaY < 0 ? 1.2 : 1/1.2), e.clientX, e.clientY); }, {passive:false});
+st.addEventListener('dblclick', e => zSet(Z.s > 1 ? 1 : 2.5, e.clientX, e.clientY));
+st.addEventListener('pointerdown', e => { st.setPointerCapture(e.pointerId); Z.pts.set(e.pointerId, [e.clientX, e.clientY]); st.classList.add('drag');
+  if (Z.pts.size === 2) { const [a,b] = [...Z.pts.values()]; Z.d0 = Math.hypot(a[0]-b[0], a[1]-b[1]); Z.s0 = Z.s; } });
+st.addEventListener('pointermove', e => {
+  if (!Z.pts.has(e.pointerId)) return;
+  const prev = Z.pts.get(e.pointerId); Z.pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (Z.pts.size === 2) { const [a,b] = [...Z.pts.values()]; zSet(Z.s0 * Math.hypot(a[0]-b[0], a[1]-b[1]) / Z.d0, (a[0]+b[0])/2, (a[1]+b[1])/2); }
+  else if (Z.s > 1) { Z.x += e.clientX - prev[0]; Z.y += e.clientY - prev[1]; zApply(); }
+});
+const up = e => { Z.pts.delete(e.pointerId); if (!Z.pts.size) st.classList.remove('drag'); };
+st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,[data-close]'); if (!t) return;
+  if (t.matches('[data-close]')) t.closest('dialog').close();
+  else if (t.dataset.tab) { FTAB = t.dataset.tab; paintTab(); }
+  else if (t.id === 'mPrint') printMontaje(FP);
+  else if (t.dataset.mdoc) { MDOC = +t.dataset.mdoc; MPAG = 0; paintTab(); }
+  else if (t.dataset.mpag) { MPAG = +t.dataset.mpag; const s = $('#fBody').scrollTop; paintTab(); $('#fBody').scrollTop = s; }
+  else if (t.dataset.f) ficha(t.dataset.f);
+  else if (t.dataset.a) {
+    const q = t.hasAttribute('data-q1') ? 1 : t.parentElement.querySelector('.qty')?.value;
+    addTo(t.dataset.a, q);
+  }
+  else if (t.dataset.rm) { delete cart[t.dataset.rm]; save(); paintCart(); }
+  else if (t.id === 'cartBtn') { paintCart(); $('#dCart').showModal(); }
+  else if (t.id === 'more') more();
+  else if (t.id === 'cp') navigator.clipboard?.writeText($('#ot').textContent).then(() => t.textContent = 'Copiado ✓', () => t.textContent = 'Selecciona el texto y cópialo');
+  else if (t.id === 'nw') { cart = {}; save(); paintCart(); apply(); }
+  else if (t.closest('.seg')) {
+    const g = t.closest('.seg'); g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === t));
+    f[g.id === 'fSerie' ? 'serie' : 'alt'] = t.dataset.v; apply();
+  }
+});
+document.addEventListener('change', e => {
+  if (e.target.dataset.c) { const v = Math.max(1, parseInt(e.target.value) || 1); e.target.value = v; cart[e.target.dataset.c] = v; save(); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id?.startsWith('c_')) { draft[e.target.id.slice(2)] = e.target.value; try { localStorage.setItem('ezk_cli', JSON.stringify(draft)); } catch (x) {} }
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const d = {}; ['empresa','cif','contacto','email','tel','suref','dir','obs'].forEach(k => d[k] = $('#c_' + k).value.trim());
+  sent(d);
+});
+let tq; $('#q').addEventListener('input', e => { clearTimeout(tq); tq = setTimeout(() => { f.q = e.target.value; apply(); }, 150); });
+$('#fTipo').addEventListener('change', e => { f.tipo = e.target.value; f.ancho = ''; apply(); });
+$('#cats').addEventListener('click', e => {
+  const b = e.target.closest('[data-cat]'); if (!b) return;
+  f.tipo = f.tipo === b.dataset.cat ? '' : b.dataset.cat; f.ancho = ''; $('#fTipo').value = f.tipo; apply();
+  $('#bar').scrollIntoView({behavior:'smooth'});
+});
+$('#fAncho').addEventListener('click', e => {
+  const b = e.target.closest('[data-w]'); if (!b || b.disabled) return;
+  f.ancho = f.ancho === b.dataset.w ? '' : b.dataset.w; apply();
+});
+
+addEventListener('claude:export', e => e.detail.setRows('#grid', view.map(p => ({Referencia:p.ref, Producto:name(p), Serie:p.serie, Altura:p.alt, Acabado:p.acabado}))));
+}
+</script>
+</body>
+</html>
