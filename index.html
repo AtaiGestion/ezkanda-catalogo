@@ -163,6 +163,47 @@ footer a{color:#fff}
 .fd .dh .vw{flex:none;background:#25d366}
 @media(max-width:600px){.ng{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 6px}.nc{flex:0 0 72%;scroll-snap-align:start}.nov{padding-top:20px}.nov h2{font-size:20px}.wa{width:52px;height:52px;left:14px;bottom:14px}}
 @media print{.wa{display:none!important}}
+.elige{padding-top:32px}
+.elige h2{font-size:24px;margin-bottom:4px}.elige>p{color:var(--mute);margin:0 0 14px}
+.eg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:e}
+.es{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.es::before{counter-increment:e;content:counter(e);position:absolute;top:14px;right:16px;width:30px;height:30px;border-radius:999px;background:var(--or);color:#fff;font:700 15px Inter;display:flex;align-items:center;justify-content:center}
+.es svg{width:92px;height:72px;color:var(--ink)}.es svg .a{color:var(--or)}
+.es b{font-size:17px}.es span{color:var(--mute);font-size:14px;line-height:1.4}
+.es .ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.es .ch button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font-weight:600;font-size:14px;min-height:36px;cursor:pointer}
+.es .ch button[aria-pressed=true]{background:var(--dk);border-color:var(--dk);color:#fff}
+.es select{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:15px;min-height:40px;margin-top:auto}
+.ego{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.ego button{border:0;background:var(--or);color:#fff;border-radius:12px;padding:12px 22px;font-weight:700;font-size:16px;min-height:48px;cursor:pointer}
+.ego span{color:var(--mute);font-size:14px}
+.ico{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-bottom:14px}
+.ico div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 10px 9px;display:flex;flex-direction:column;gap:3px}
+.ico svg{width:30px;height:30px;color:var(--or)}
+.ico small{color:var(--mute);font-size:12px}.ico strong{font-size:14px;line-height:1.25}
+@media(max-width:760px){.eg{grid-template-columns:minmax(0,1fr)}.es{flex-direction:row;flex-wrap:wrap;align-items:center}.es svg{width:64px;height:50px}.es>div{flex:1;min-width:160px}.es .ch,.es select{flex-basis:100%}}
+@media(max-width:600px){.elige{padding-top:20px}.elige h2{font-size:20px}}
+.vids{border-top:1px solid var(--line);margin-top:40px;padding:36px 0 8px}
+.vids .hd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.vids h2{font-size:24px;margin:0}.vids .hd a{color:var(--or);font-weight:700}
+.vg{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.vc{flex:0 0 calc((100% - 42px)/4);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;padding:0;text-align:left;color:inherit;font:inherit}
+.vc .th{position:relative;aspect-ratio:16/9;background:#000}.vc .th img{width:100%;height:100%;object-fit:cover;display:block}
+.vc .th.on::after{display:none}.vc .th::after{content:"";position:absolute;inset:0;margin:auto;width:54px;height:38px;border-radius:10px;background:rgba(227,95,33,.95) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='white'/%3E%3C/svg%3E") center/26px no-repeat}
+.vc .th iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vc b{display:block;padding:10px 12px 12px;font-size:15px;line-height:1.3}
+.vone{aspect-ratio:16/9;max-width:900px;width:100%;border:0;border-radius:16px;background:#000}
+@media(max-width:900px){.vc{flex-basis:calc((100% - 14px)/2)}}
+@media(max-width:600px){.vc{flex-basis:78%}.vids{padding-top:24px}.vids h2{font-size:20px}}
+.insp{border-top:1px solid var(--line);margin-top:40px;padding:36px 0 8px}
+.insp h2{font-size:24px;margin:0 0 4px}.insp>p{color:var(--mute);margin:0 0 14px}
+.ig{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.ic{flex:0 0 auto;height:340px;scroll-snap-align:start;border-radius:16px;overflow:hidden;position:relative;border:1px solid var(--line);padding:0;background:#ddd;cursor:pointer}
+.ic img{height:100%;width:auto;display:block}
+.ic span{position:absolute;left:10px;bottom:10px;background:rgba(20,21,24,.82);color:#fff;font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px}
+.amb{margin-top:16px}.amb h3{font-size:17px;margin:0 0 8px}
+.amb .ig .ic{height:180px}
+@media(max-width:600px){.ic{height:240px}.insp{padding-top:24px}.insp h2{font-size:20px}}
 .cats{padding-top:28px;padding-bottom:8px}
 .cats h2{font-size:24px;margin-bottom:14px}
 .cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
@@ -277,6 +318,15 @@ footer a{color:#fff}
 
 <section class="nov wrap" aria-labelledby="novH"><h2 id="novH">Novedades 2027 <b>NUEVO</b></h2><div class="ng" id="nov"></div></section>
 
+<section class="elige wrap" aria-labelledby="egH"><h2 id="egH">Cómo elegir tu extraíble</h2><p>Tres datos de tu mueble y te enseñamos lo que encaja.</p>
+<div class="eg">
+  <div class="es"><svg viewBox="0 0 92 72" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="22" y="14" width="48" height="52" rx="3"/><line x1="46" y1="14" x2="46" y2="66"/><g class="a" stroke="currentColor"><line x1="24" y1="6" x2="68" y2="6"/><path d="M29 2l-5 4 5 4M63 2l5 4-5 4"/></g></svg><div><b>Ancho del hueco</b><br><span>Mide el ancho interior del mueble: de 15 a 90 cm.</span></div><select id="egW" aria-label="Ancho del mueble"><option value="">Cualquier ancho</option></select></div>
+  <div class="es"><svg viewBox="0 0 92 72" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="24" y="6" width="44" height="60" rx="3"/><line x1="24" y1="26" x2="68" y2="26"/><line x1="24" y1="46" x2="68" y2="46"/><g class="a" stroke="currentColor"><line x1="80" y1="8" x2="80" y2="64"/><path d="M76 13l4-5 4 5M76 59l4 5 4-5"/></g></svg><div><b>Altura del mueble</b><br><span>Cocinas de 70 cm o de 80 cm de alto.</span></div><div class="ch" id="egA"><button data-v="70" aria-pressed="false">70 cm</button><button data-v="80" aria-pressed="false">80 cm</button></div></div>
+  <div class="es"><svg viewBox="0 0 92 72" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="14" width="34" height="46" rx="2" fill="currentColor" fill-opacity=".85"/><g class="a" stroke="currentColor"><rect x="52" y="14" width="34" height="46" rx="2"/><path d="M58 14v46M64 14v46M70 14v46M76 14v46M82 14v46M52 30h34M52 46h34" stroke-width="1.5"/></g></svg><div><b>Serie</b><br><span>Kosmos: chapa en antracita. Classic: varilla cromada, antracita o blanca.</span></div><div class="ch" id="egS"><button data-v="KOSMOS" aria-pressed="false">Kosmos</button><button data-v="CLASSIC" aria-pressed="false">Classic</button></div></div>
+</div>
+<div class="ego"><button id="egGo">Ver productos</button><span id="egN"></span></div>
+</section>
+
 <section class="cats wrap" aria-labelledby="catH"><h2 id="catH">¿Qué estás buscando?</h2><div class="cg" id="cats"></div></section>
 
 <div class="bar" id="bar"><div class="wrap">
@@ -292,6 +342,10 @@ footer a{color:#fff}
   <div class="grid" id="grid"></div>
   <button class="more" id="more" hidden>Ver más</button>
 </main>
+
+<section class="insp wrap" aria-labelledby="iH"><h2 id="iH">Así queda en tu cocina</h2><p>Ideas reales de integración del catálogo técnico. Pulsa una imagen para verla en grande.</p><div class="ig" id="ig"></div></section>
+
+<section class="vids wrap" id="videos" aria-labelledby="vH"><div class="hd"><h2 id="vH">Últimos vídeos</h2><a href="https://www.youtube.com/@Ezkanda1992" target="_blank" rel="noopener">Ver todos en YouTube →</a></div><div id="vg"></div></section>
 
 <section class="dist" id="distribucion"><div class="wrap">
   <div>
@@ -327,6 +381,36 @@ const EMAIL = 'ezkanda@ezkanda.com';
 // WhatsApp: móvil con prefijo de país y sin espacios, p. ej. '34600111222'. Vacío = botón oculto.
 const WHATSAPP = '34681605219';
 const wa = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+// Últimos vídeos de la portada: [id del vídeo de YouTube, título]. Vacío = reproductor con la lista del canal.
+const VIDEOS_HOME = [];
+// Fotos de ambiente del catálogo técnico: [foto, texto, {serie, alt, tipo}]. Sin tipo = vale para toda la serie y altura.
+const AMB = [
+  ['a-010.jpg','Serie Kosmos · cocinas de 70',{serie:'KOSMOS',alt:'70'}],
+  ['a-011.jpg','Serie Kosmos · cocinas de 70',{serie:'KOSMOS',alt:'70'}],
+  ['a-062.jpg','Rinconero Kosmos 70',{serie:'KOSMOS',alt:'70',tipo:'Rinconeros'}],
+  ['a-054.jpg','Serie Kosmos 70',{serie:'KOSMOS',alt:'70'}],
+  ['a-070.jpg','Serie Kosmos · cocinas de 80',{serie:'KOSMOS',alt:'80'}],
+  ['a-071.jpg','Serie Kosmos · cocinas de 80',{serie:'KOSMOS',alt:'80'}],
+  ['a-078.jpg','Serie Kosmos 80',{serie:'KOSMOS',alt:'80'}],
+  ['a-084.jpg','Serie Kosmos 80',{serie:'KOSMOS',alt:'80'}],
+  ['a-102.jpg','Rinconero Kosmos 80',{serie:'KOSMOS',alt:'80',tipo:'Rinconeros'}],
+  ['a-106.jpg','Serie Classic · cocinas de 70',{serie:'CLASSIC',alt:'70'}],
+  ['a-107.jpg','Serie Classic · cocinas de 70',{serie:'CLASSIC',alt:'70'}],
+  ['a-176.jpg','Serie Classic 70',{serie:'CLASSIC',alt:'70'}],
+  ['a-186.jpg','Rinconero Classic',{serie:'CLASSIC',alt:'70',tipo:'Rinconeros'}],
+  ['a-220.jpg','Serie Classic · cocinas de 80',{serie:'CLASSIC',alt:'80'}],
+  ['a-221.jpg','Serie Classic · cocinas de 80',{serie:'CLASSIC',alt:'80'}],
+];
+function ambDe(p){
+  const ok = a => a[2].serie === p.serie && a[2].alt === p.alt;
+  const t = AMB.filter(a => ok(a) && a[2].tipo === p.tipo);
+  return t.length ? t : AMB.filter(a => ok(a) && !a[2].tipo).slice(0, 3);
+}
+const ambHTML = p => { const A = ambDe(p); return A.length ? `<div class="amb"><h3>Así queda en la cocina</h3><div class="ig gal2">${A.map(([f, t]) => `<button class="ic" data-z="img/${esc(f)}"><img loading="lazy" src="img/${esc(f)}" alt="${esc(t)}"><span>${esc(t)}</span></button>`).join('')}</div></div>` : ''; };
+function paintInsp(){
+  $('#ig').innerHTML = AMB.map(([f, t, q]) => `<button class="ic" data-z="img/${esc(f)}" data-q='${esc(JSON.stringify(q))}'><img loading="lazy" src="img/${esc(f)}" alt="${esc(t)}"><span>${esc(t)}</span></button>`).join('');
+}
+document.addEventListener('click', e => { const c = e.target.closest('.ic[data-z]'); if (c) zoomOpen(c.dataset.z); });
 // Novedades 2027: [título, subtítulo, foto, referencias, categoría opcional que se abre al pulsar la tarjeta]
 const NOVEDADES = [
   ['Rinconero Kosmos 70 · medida 60', 'Nueva medida 60 · izquierdo y derecho', 'f-RCH70.jpg', ['RCH70I60','RCH70D60']],
@@ -346,6 +430,66 @@ try { cart = JSON.parse(localStorage.getItem('ezk_cart') || '{}'); } catch (e) {
 const save = () => { try { localStorage.setItem('ezk_cart', JSON.stringify(cart)); } catch (e) {} paintN(); };
 
 function name(p){ return p.desc || [p.grupo || p.familia, p.attrs].filter(Boolean).join(' · ') || p.tipo; }
+const IC = {
+  w:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="7" y="9" width="18" height="18" rx="2"/><path d="M5 4h22M9 1.5 5 4l4 2.5M23 1.5 27 4l-4 2.5"/></svg>',
+  h:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="4" width="17" height="25" rx="2"/><path d="M28 4v25M25.5 8 28 4l2.5 4M25.5 25 28 29l2.5-4"/></svg>',
+  s:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 3 4 9l12 6 12-6-12-6zM4 16l12 6 12-6M4 23l12 6 12-6"/></svg>',
+  g:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="12" width="26" height="8" rx="2"/><circle cx="9" cy="16" r="1.6" fill="currentColor"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/><circle cx="23" cy="16" r="1.6" fill="currentColor"/><path d="M8 25h16M20 22l4 3-4 3"/></svg>',
+  b:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 7h22M5 16h22M5 25h22M5 4v24M27 4v24"/></svg>',
+  k:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 26V14h16v12M5 14h22M12 14V9a4 4 0 0 1 8 0v5"/><path d="M13 21l2 2 4-4"/></svg>',
+  m:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 4a6 6 0 0 0-5.6 8.2L4 22.6V28h5.4l10.4-10.4A6 6 0 0 0 28 12l-4 4-4-4 4-4a6 6 0 0 0-4-4z"/></svg>',
+  l:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h12v20H4zM16 16h12v10H16z"/></svg>'
+};
+function iconos(p){
+  const T = [], a = p.attrs || '';
+  if (p.ancho) T.push(['w', 'Ancho de mueble', p.ancho + ' cm']);
+  if (p.alt) T.push(['h', 'Alto de mueble', p.alt + ' cm']);
+  if (p.serie) T.push(['s', 'Serie', (p.serie === 'KOSMOS' ? 'Kosmos' : 'Classic') + (p.acabado ? ' · ' + p.acabado.toLowerCase() : '')]);
+  const kg = (a.match(/(\d+)\s*kg/) || [])[1];
+  const guia = /GB/.test(p.ref) || /guía Blum/i.test(p.desc) ? 'Blum' : (/GE/.test(p.ref) || /Ezkanda/.test(a) || /guía Ezkanda/i.test(p.desc)) ? 'Ezkanda' : '';
+  if (guia) T.push(['g', 'Guía', guia + (kg ? ' · ' + kg + ' kg' : '')]);
+  const ban = (a.match(/(\d)\s*Esterillas?/) || [])[1];
+  if (ban) T.push(['b', 'Bandejas', ban + (ban === '1' ? ' bandeja' : ' bandejas')]);
+  const col = (a.match(/\b(antracita|blancas?)\b/) || [])[1];
+  if (col) T.push(['b', 'Color bandejas', col.startsWith('blanc') ? 'Blanco' : 'Antracita']);
+  if (/izq/.test(a) || /^RCH\d\dI/.test(p.ref)) T.push(['l', 'Lado', 'Izquierdo']);
+  else if (/drch/.test(a) || /^RCH\d\dD/.test(p.ref)) T.push(['l', 'Lado', 'Derecho']);
+  if (p.man.length) T.push(['m', 'Montaje', 'Fácil · manual paso a paso']);
+  return T.length ? `<div class="ico">${T.map(([i, t, v]) => `<div>${IC[i]}<small>${esc(t)}</small><strong>${esc(v)}</strong></div>`).join('')}</div>` : '';
+}
+const eg = {w:'', a:'', s:''};
+function egCount(){
+  const n = P.filter(p => (!eg.w || p.ancho === eg.w) && (!eg.a || p.alt === eg.a) && (!eg.s || p.serie === eg.s)).length;
+  $('#egN').textContent = (eg.w || eg.a || eg.s) ? `${n.toLocaleString('es-ES')} referencias encajan con tu mueble` : '';
+}
+function paintElige(){
+  const all = [...new Set(P.map(p => p.ancho).filter(Boolean))].sort((a,b) => a - b);
+  $('#egW').insertAdjacentHTML('beforeend', all.map(w => `<option value="${w}">${w} cm</option>`).join(''));
+  $('#egW').addEventListener('change', e => { eg.w = e.target.value; egCount(); });
+  for (const [id, k] of [['#egA','a'],['#egS','s']]) $(id).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    eg[k] = eg[k] === b.dataset.v ? '' : b.dataset.v;
+    $(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === eg[k]));
+    egCount();
+  });
+  $('#egGo').addEventListener('click', () => {
+    Object.assign(f, {serie: eg.s, alt: eg.a, ancho: eg.w, tipo: ''}); $('#fTipo').value = '';
+    $('#fSerie').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === f.serie));
+    $('#fAlt').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === f.alt));
+    apply(); $('#bar').scrollIntoView({behavior:'smooth'});
+  });
+}
+function paintVids(){
+  const V = $('#vg');
+  if (!VIDEOS_HOME.length) { V.innerHTML = `<iframe class="vone" loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUxjZRdc91Ud3yjhTSC2wokg" title="Últimos vídeos de EZKANDA" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`; return; }
+  V.className = 'vg';
+  V.innerHTML = VIDEOS_HOME.map(([id, t]) => `<button class="vc" data-yt="${esc(id)}"><div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt=""></div><b>${esc(t)}</b></button>`).join('');
+  V.addEventListener('click', e => {
+    const c = e.target.closest('.vc'); if (!c || c.querySelector('iframe')) return;
+    c.querySelector('.th').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(c.dataset.yt)}?autoplay=1" title="${esc(c.textContent)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    c.querySelector('.th').classList.add('on');
+  });
+}
 function paintNov(){
   $('#nov').innerHTML = NOVEDADES.map(([t, sub, foto, refs, cat]) => {
     const ok = refs.filter(r => byRef[r]);
@@ -369,7 +513,7 @@ fetch('products.json').then(r => r.json()).then(rows => {
   const tipos = [...new Set(P.map(p => p.tipo))].sort((a,b) => a.localeCompare(b,'es'));
   $('#fTipo').insertAdjacentHTML('beforeend', tipos.map(t => `<option>${esc(t)}</option>`).join(''));
   paintCats(tipos);
-  paintNov();
+  paintNov(); paintElige(); paintVids(); paintInsp();
   $('#stats').innerHTML = [[P.length.toLocaleString('es-ES'),'referencias'],['+30','años de experiencia'],['ES · PT','envío a toda España y Portugal']].map(([a,b]) => `<div>${a}<span>${b}</span></div>`).join('');
   for (const k of Object.keys(cart)) if (!byRef[k]) delete cart[k];
   paintN(); apply();
@@ -515,12 +659,13 @@ function paintTab(){
     B.innerHTML = `<div class="res">
       <div><div class="hero-im" id="hIm"><img src="img/${esc(main)}" alt="${esc(name(p))}"><span class="hint">Pasa el ratón para ver el detalle · clic para pantalla completa</span></div></div>
       <div>
-        <dl class="dl">${D.map(([a,b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+        ${iconos(p)}<dl class="dl">${D.map(([a,b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
         <div class="go">
           <button data-tab="tec">Plano y medidas<span>${p.ims.length ? p.ims.length + ' pág. del catálogo' : 'No disponible'}</span></button>
           <button data-tab="mon">Montaje<span>${p.man.length ? 'Instrucciones paso a paso' : 'Consultar'}</span></button>
           <button data-tab="vid">Vídeo<span>Ver aquí</span></button>
         </div>
+        ${ambHTML(p)}
         ${sib.length > 1 ? `<h3 style="font-size:17px;margin:0 0 6px">Otras medidas y acabados</h3>
         <table><thead><tr><th>Referencia</th><th>Detalle</th><th></th></tr></thead><tbody>
         ${sib.map(s => `<tr><td>${s.ref === p.ref ? `<b>${esc(s.ref)}</b>` : `<button class="lnk" data-f="${esc(s.ref)}">${esc(s.ref)}</button>`}</td><td>${esc([s.acabado, s.attrs].filter(Boolean).join(' · '))}</td><td><button class="add" data-a="${esc(s.ref)}" data-q1>+</button></td></tr>`).join('')}
