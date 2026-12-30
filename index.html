@@ -214,6 +214,19 @@ footer a{color:#fff}
 .amb{margin-top:16px}.amb h3{font-size:17px;margin:0 0 8px}
 .amb .ig .ic{height:180px}
 @media(max-width:600px){.ic{height:240px}.insp{padding-top:24px}.insp h2{font-size:20px}}
+.vsel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.vsel h3{font-size:15px;margin:0 0 8px}
+.vsel .vr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+.vsel .vr>span{min-width:92px;font-size:13px;color:var(--mute);font-weight:600}
+.vsel .vr button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 12px;font-weight:600;font-size:14px;min-height:34px;cursor:pointer}
+.vsel .vr button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
+.vsel .vr button.na{opacity:.45}
+.vsel small{display:block;color:var(--mute);margin-top:6px}
+.cnt{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.vm{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.vm button{border:0;background:var(--bg);color:var(--ink);padding:6px 12px;font-size:13px;font-weight:600;min-height:34px;cursor:pointer}
+.vm button[aria-pressed=true]{background:var(--dk);color:#fff}
+.tag.n{background:var(--dk);color:#fff;border-color:var(--dk)}
 .cats{padding-top:28px;padding-bottom:8px}
 .cats h2{font-size:24px;margin-bottom:14px}
 .cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
@@ -348,7 +361,7 @@ footer a{color:#fff}
 </div></div>
 
 <main class="wrap">
-  <div class="count" id="count">Cargando catálogo…</div>
+  <div class="cnt"><div class="count" id="count">Cargando catálogo…</div><div class="vm" role="group" aria-label="Vista"><button data-vm="g" aria-pressed="true">Por producto</button><button data-vm="r" aria-pressed="false">Todas las referencias</button></div></div>
   <div class="grid" id="grid"></div>
   <button class="more" id="more" hidden>Ver más</button>
 </main>
@@ -446,7 +459,12 @@ let cart = {};
 try { cart = JSON.parse(localStorage.getItem('ezk_cart') || '{}'); } catch (e) {}
 const save = () => { try { localStorage.setItem('ezk_cart', JSON.stringify(cart)); } catch (e) {} paintN(); };
 
-function name(p){ return p.desc || [p.grupo || p.familia, p.attrs].filter(Boolean).join(' · ') || p.tipo; }
+function name(p){
+  if (p.desc) return p.desc;
+  if (p.dims && /^(G[EB]|izq\.|drch\.)\s·/.test(p.attrs || '')) { const d = p.dims;
+    return [p.grupo || p.familia, d.w && d.w + ' cm', d.l, d.c && d.c.toLowerCase(), d.g && 'guía ' + (d.g === 'GE' ? 'Ezkanda' : 'Blum'), d.b && (d.b === 'no' ? '' : 'bandejas ' + d.b)].filter(Boolean).join(' · '); }
+  return [p.grupo || p.familia, p.attrs].filter(Boolean).join(' · ') || p.tipo;
+}
 const IC = {
   w:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="7" y="9" width="18" height="18" rx="2"/><path d="M5 4h22M9 1.5 5 4l4 2.5M23 1.5 27 4l-4 2.5"/></svg>',
   h:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="4" width="17" height="25" rx="2"/><path d="M28 4v25M25.5 8 28 4l2.5 4M25.5 25 28 29l2.5-4"/></svg>',
@@ -537,6 +555,7 @@ function img(p){ return 'img/' + (p.foto || p.ims[0] || 'logo.png'); }
 fetch('products.json').then(r => r.json()).then(rows => {
   P = rows.map(r => ({ref:r[0], serie:r[1], alt:r[2], familia:r[3], grupo:r[4], acabado:r[5], attrs:r[6], desc:r[7], precio:r[8], pag:r[9], ficha:r[10], ims:r[11], tp:r[12], tipo:r[13], man:r[14] || [], foto:r[15] || ''}));
   P.forEach(p => { p.ancho = anchoDe(p); });
+  agrupar();
   P.forEach(p => { p.key = nrm([p.ref, p.desc, p.grupo, p.familia, p.attrs, p.acabado, p.tipo, p.serie].join(' ')); byRef[p.ref] = p; });
   const tipos = [...new Set(P.map(p => p.tipo))].sort((a,b) => a.localeCompare(b,'es'));
   $('#fTipo').insertAdjacentHTML('beforeend', tipos.map(t => `<option>${esc(t)}</option>`).join(''));
@@ -547,6 +566,56 @@ fetch('products.json').then(r => r.json()).then(rows => {
   paintN(); apply();
 }).catch(() => { $('#count').textContent = 'No se pudo cargar el catálogo.'; });
 
+// --- Agrupación: una tarjeta por producto (modelo + serie + altura) con sus medidas y acabados ---
+let G = {}, VM = 'g';
+const baseDe = p => (p.grupo || p.familia || p.tipo).replace(/\b(de|para mueble de|para)\s+\d{2}(\.\d)?\b/g, '').replace(/\s\d{2}\b/g, '').replace(/[,\s]+(?=para|$)/g, ' ').replace(/\s+/g, ' ').trim();
+const SN = s => s === 'KOSMOS' ? 'Kosmos' : s === 'CLASSIC' ? 'Classic' : '';
+function dimsDe(p){
+  const a = (p.attrs || '').split(/\s*·\s*/), d = {};
+  if (p.ancho) d.w = p.ancho;
+  if (/^G[EB]$/.test(a[0])) d.g = a[0];
+  const b = a.find(x => /^(no|antracita|blancas?)$/.test(x)); if (b && d.g || /^(no|antracita|blancas?)$/.test(a[1] || '')) d.b = b.startsWith('blanc') ? 'blanco' : b;
+  if (/^(Cromado|Antracita)$/.test(p.acabado)) d.c = p.acabado;
+  if (/izq/.test(a[0]) || /^R\w*\d\dI/.test(p.ref)) d.l = 'Izquierdo'; else if (/drch/.test(a[0]) || /^R\w*\d\dD/.test(p.ref)) d.l = 'Derecho';
+  const kg = (p.attrs.match(/(\d+)\s*kg/) || [])[1]; if (kg) d.k = kg + ' kg';
+  return d;
+}
+const DIM = [['w','Medida', v => v + ' cm'], ['l','Lado'], ['c','Acabado'], ['g','Guía', v => v === 'GE' ? 'Ezkanda (GE)' : 'Blum (GB)'], ['b','Bandejas', v => v === 'no' ? 'Sin color' : v[0].toUpperCase() + v.slice(1)], ['k','Carga']];
+function agrupar(){
+  for (const p of P) {
+    p.dims = dimsDe(p);
+    const k = [p.serie, p.alt, p.tipo, baseDe(p)].join('|');
+    (G[k] = G[k] || {k, base: baseDe(p), serie: p.serie, alt: p.alt, tipo: p.tipo, refs: []}).refs.push(p); p.g = G[k];
+  }
+  for (const g of Object.values(G)) {
+    g.name = [g.base, [SN(g.serie), g.alt].filter(Boolean).join(' ')].filter(Boolean).join(' · ');
+    g.pic = g.refs.find(p => p.foto) || g.refs.find(p => p.ims.length) || g.refs[0];
+    const ws = [...new Set(g.refs.map(p => p.ancho).filter(Boolean))].sort((a,b) => a - b);
+    g.medidas = ws.length > 1 ? `${ws.length} medidas · ${ws[0]} a ${ws[ws.length-1]} cm` : ws.length ? `${ws[0]} cm` : '';
+    g.dk = DIM.filter(([k]) => new Set(g.refs.map(p => p.dims[k] || '')).size > 1).map(d => d[0]);
+  }
+}
+function selector(p){
+  const g = p.g; if (!g || g.refs.length < 2) return '';
+  const rows = DIM.filter(([k]) => g.dk.includes(k)).map(([k, t, fm]) => {
+    const vals = [...new Set(g.refs.map(x => x.dims[k] || ''))].filter(Boolean);
+    if (k === 'w') vals.sort((a,b) => a - b);
+    const ok = v => g.refs.some(x => x.dims[k] === v && DIM.every(([j]) => j === k || !g.dk.includes(j) || (x.dims[j] || '') === (p.dims[j] || '')));
+    return `<div class="vr"><span>${t}</span>${vals.map(v => `<button data-dk="${k}" data-dv="${esc(v)}" aria-pressed="${p.dims[k] === v}" class="${ok(v) ? '' : 'na'}">${esc(fm ? fm(v) : v)}</button>`).join('')}</div>`;
+  });
+  const extra = !g.dk.length || g.refs.some(x => x !== p && g.dk.every(k => (x.dims[k] || '') === (p.dims[k] || '')));
+  return `<div class="vsel"><h3>Elige tu versión · ${g.refs.length} referencias</h3>${rows.join('')}${extra ? `<div class="vr"><span>Referencia</span>${g.refs.filter(x => g.dk.every(k => (x.dims[k] || '') === (p.dims[k] || ''))).map(x => `<button data-f="${esc(x.ref)}" aria-pressed="${x === p}">${esc(x.ref)}</button>`).join('')}</div>` : ''}<small>Referencia seleccionada: <b>${esc(p.ref)}</b></small></div>`;
+}
+function elegir(k, v){
+  const p = FP, g = p.g, want = {...p.dims, [k]: v};
+  let best = null, bs = -1;
+  for (const x of g.refs) {
+    if (x.dims[k] !== v) continue;
+    const sc = DIM.reduce((n, [j], i) => n + ((x.dims[j] || '') === (want[j] || '') ? 10 - i : 0), 0);
+    if (sc > bs) { bs = sc; best = x; }
+  }
+  if (best) { const t = FTAB; ficha(best.ref, t); }
+}
 function anchoDe(p){
   if (p.tipo === 'Accesorios y recambios') return '';
   let m = p.ref.match(/(\d{2})(?:\.\d)?\s*x\s*(?:70|80)/i);
@@ -578,7 +647,20 @@ function apply(){
   view = base.filter(p => !f.ancho || p.ancho === f.ancho);
   paintAnchos(base);
   document.querySelectorAll('#cats button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === f.tipo));
+  if (VM === 'g') { const seen = new Map(); for (const p of view) if (!seen.has(p.g)) seen.set(p.g, {g: p.g, rep: p, n: 0}); for (const p of view) seen.get(p.g).n++; gview = [...seen.values()]; }
   shown = 0; $('#grid').innerHTML = ''; more();
+}
+let gview = [];
+function gcard({g, rep, n}){
+  const p = g.pic.g === g && view.includes(g.pic) ? g.pic : rep;
+  return `<article class="it">
+    <button class="ph" data-f="${esc(rep.ref)}" aria-label="Ver ${esc(g.name)}"><img loading="lazy" class="${p.foto || !p.ims[0] ? 'f' : ''}" src="${esc(img(p))}" alt=""></button>
+    <div class="bd">
+      <button class="ref" data-f="${esc(rep.ref)}">${esc(g.name)}</button>
+      <div class="nm">${esc(g.medidas || name(rep))}</div>
+      <div class="tags"><span class="tag s">${esc(SN(g.serie))} ${esc(g.alt)}</span>${n > 1 ? `<span class="tag n">${n} referencias</span>` : `<span class="tag">${esc(rep.ref)}</span>`}</div>
+      <div class="buy"><button class="vf" data-f="${esc(rep.ref)}">Ver producto</button></div>
+    </div></article>`;
 }
 function card(p){
   const inC = cart[p.ref];
@@ -594,10 +676,10 @@ function card(p){
     </div></article>`;
 }
 function more(){
-  const next = view.slice(shown, shown + 48); shown += next.length;
-  $('#grid').insertAdjacentHTML('beforeend', next.map(card).join(''));
-  $('#count').textContent = view.length ? `${view.length.toLocaleString('es-ES')} referencias` : 'Ninguna referencia coincide con la búsqueda.';
-  $('#more').hidden = shown >= view.length;
+  const L = VM === 'g' ? gview : view, next = L.slice(shown, shown + 48); shown += next.length;
+  $('#grid').insertAdjacentHTML('beforeend', next.map(VM === 'g' ? gcard : card).join(''));
+  $('#count').textContent = !view.length ? 'Ninguna referencia coincide con la búsqueda.' : VM === 'g' ? `${gview.length} productos · ${view.length.toLocaleString('es-ES')} referencias` : `${view.length.toLocaleString('es-ES')} referencias`;
+  $('#more').hidden = shown >= L.length;
 }
 function addTo(ref, n){ n = Math.max(1, parseInt(n) || 1); cart[ref] = (cart[ref] || 0) + n; save(); }
 function paintN(){
@@ -669,7 +751,7 @@ function ficha(ref, tab){
   const p = byRef[ref]; if (!p) return;
   FP = p; FTAB = tab || 'res'; MDOC = 0; MPAG = 0;
   $('#fRef').textContent = p.ref;
-  $('#fSub').textContent = name(p);
+  $('#fSub').textContent = p.g && p.g.refs.length > 1 ? p.g.name : name(p);
   $('#fBuy').innerHTML = PEDIDOS ? `<input class="qty" type="number" min="1" value="1" aria-label="Cantidad"><button class="add" data-a="${esc(p.ref)}">Añadir</button>` : `<a class="vf" href="${esc(info(p))}" target="_top">Pedir información</a>` + (WHATSAPP ? `<a class="vf vw" href="${esc(wa('Hola, quería información sobre la referencia ' + p.ref + ' (' + name(p) + ').'))}" target="_blank" rel="noopener">WhatsApp</a>` : '');
   const T = [['res','Resumen'],['tec','Ficha técnica', p.ims.length],['mon','Montaje', docsDe(p).flatMap(d => d.pages).length],['vid','Vídeo']];
   $('#fTabs').innerHTML = T.map(([k,l,n]) => `<button role="tab" data-tab="${k}" aria-selected="${k===FTAB}">${l}${n ? `<span>${n}</span>` : ''}</button>`).join('');
@@ -683,21 +765,18 @@ function paintTab(){
   if (FTAB === 'res') {
     const sib = P.filter(x => x.ficha && x.ficha === p.ficha && x.serie === p.serie && x.alt === p.alt);
     const main = p.foto || p.ims[0] || 'logo.png', vid = videoOf(p);
-    const D = [['Referencia', p.ref], ['Producto', name(p)], ['Serie', p.serie], ['Mueble', p.alt ? p.alt + ' cm de alto' : ''], ['Acabado', p.acabado], ['Detalle', p.attrs], ['Catálogo técnico', p.ficha || p.pag ? 'pág. ' + (p.ficha || p.pag) : '']].filter(x => x[1]);
+    const D = [['Referencia', p.ref], ['Producto', name(p)], ['Serie', p.serie], ['Mueble', p.alt ? p.alt + ' cm de alto' : ''], ['Acabado', p.acabado], ['Detalle', /^(G[EB]|izq\.|drch\.)\s·/.test(p.attrs || '') ? '' : p.attrs], ['Catálogo técnico', p.ficha || p.pag ? 'pág. ' + (p.ficha || p.pag) : '']].filter(x => x[1]);
     B.innerHTML = `<div class="res">
       <div><div class="hero-im" id="hIm"><img src="img/${esc(main)}" alt="${esc(name(p))}"><span class="hint">Pasa el ratón para ver el detalle · clic para pantalla completa</span></div></div>
       <div>
-        ${iconos(p)}<dl class="dl">${D.map(([a,b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+        ${selector(p)}${iconos(p)}<dl class="dl">${D.map(([a,b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
         <div class="go">
           <button data-tab="tec">Plano y medidas<span>${p.ims.length ? p.ims.length + ' pág. del catálogo' : 'No disponible'}</span></button>
           <button data-tab="mon">Montaje<span>${p.man.length ? 'Instrucciones paso a paso' : 'Consultar'}</span></button>
           <button data-tab="vid">Vídeo<span>Ver aquí</span></button>
         </div>
         ${ambHTML(p)}
-        ${sib.length > 1 ? `<h3 style="font-size:17px;margin:0 0 6px">Otras medidas y acabados</h3>
-        <table><thead><tr><th>Referencia</th><th>Detalle</th><th></th></tr></thead><tbody>
-        ${sib.map(s => `<tr><td>${s.ref === p.ref ? `<b>${esc(s.ref)}</b>` : `<button class="lnk" data-f="${esc(s.ref)}">${esc(s.ref)}</button>`}</td><td>${esc([s.acabado, s.attrs].filter(Boolean).join(' · '))}</td><td><button class="add" data-a="${esc(s.ref)}" data-q1>+</button></td></tr>`).join('')}
-        </tbody></table>` : ''}
+
       </div></div>`;
   } else if (FTAB === 'tec') {
     const pz = piezasDe(p);
@@ -815,6 +894,8 @@ st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
 document.addEventListener('click', e => {
   const t = e.target.closest('button,[data-close]'); if (!t) return;
   if (t.matches('[data-close]')) t.closest('dialog').close();
+  else if (t.dataset.dk) elegir(t.dataset.dk, t.dataset.dv);
+  else if (t.dataset.vm) { VM = t.dataset.vm; t.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === t)); apply(); }
   else if (t.dataset.tab) { FTAB = t.dataset.tab; paintTab(); }
   else if (t.id === 'mPrint') printMontaje(FP);
   else if (t.dataset.mdoc) { MDOC = +t.dataset.mdoc; MPAG = 0; paintTab(); }
