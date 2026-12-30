@@ -302,7 +302,7 @@ footer a{color:#fff}
   <nav>
     <a href="https://www.ezkanda.com" target="_blank" rel="noopener">ezkanda.com</a>
     <a href="#distribucion">Distribución</a>
-    <a href="https://www.youtube.com/@Ezkanda1992" target="_blank" rel="noopener">Vídeos de montaje</a>
+    <a href="#videos">Vídeos</a>
     <button class="cartbtn" id="cartBtn">Pedido · <span id="cartN">0</span></button>
   </nav>
 </div></header>
@@ -311,7 +311,7 @@ footer a{color:#fff}
   <div>
     <div class="eyebrow">Catálogo técnico online</div>
     <h1>Más de 30 años creando accesorios y herrajes para muebles</h1>
-    <p>Desde 1992, diseños exclusivos y extraíbles de fácil instalación y desmontaje. Busca por referencia o medida y consulta la ficha técnica, el montaje y los vídeos de cada producto.</p>
+    <p>Desde 1992, diseños exclusivos y extraíbles de fácil instalación y desmontaje. Busca por referencia o medida y consulta la ficha técnica, el montaje y los vídeos de producto.</p>
   </div>
   <div class="stats" id="stats"></div>
 </div></section>
@@ -637,7 +637,7 @@ function montajeHTML(p){
       <p class="note" style="text-align:center">Manual de montaje · página ${MPAG+1} de ${M.pages.length}</p>
     </div>`;
   const info = M.pasos.length ? `<section class="mpasos"><h4>Pasos de montaje</h4><ol class="steps">${M.pasos.map(s => `<li>${esc(s)}</li>`).join('')}</ol></section>` : '';
-  const pie = `${M.notas.map(n => `<p class="mnote">${esc(n)}</p>`).join('')}<p class="note">¿Dudas con el montaje? <a href="${YT}" target="_blank" rel="noopener">Vídeos de montaje</a> · <a href="mailto:${EMAIL}?subject=${encodeURIComponent('Montaje ' + p.ref)}" target="_top">Escríbenos</a></p>`;
+  const pie = `${M.notas.map(n => `<p class="mnote">${esc(n)}</p>`).join('')}<p class="note">¿Dudas con el montaje? <a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:${EMAIL}?subject=${encodeURIComponent('Montaje ' + p.ref)}" target="_top">Escríbenos</a></p>`;
   const pdf = 'pdf/montaje_' + docsDe(p).map(d => d.k).join('+').replace(/[^A-Za-z0-9]+/g, '_') + '.pdf';
   return `<div class="mon2"><div class="mhead"><h3>Montaje de ${esc(p.ref)}</h3><span>${p.ancho ? `Mueble de ${esc(p.ancho)}×${esc(p.alt)} cm` : `Mueble de ${esc(p.alt)} cm de alto`}${guia}</span><div class="mact"><button class="mbtn" id="mPrint">🖨 Imprimir</button><a class="mbtn" id="mPdf" href="${esc(pdf)}" download="Montaje_${esc(p.ref.replace(/[^A-Za-z0-9.]+/g, '_'))}.pdf" target="_blank" rel="noopener">⬇ Descargar PDF</a></div></div>
     ${info}<div class="mman"><h4>Manual de montaje</h4>${viewer}</div>${pie}</div>`;
@@ -683,11 +683,11 @@ function paintTab(){
       : caja + `<div class="empty">Esta referencia no tiene plano en el catálogo técnico. Pídenoslo en <a href="mailto:${EMAIL}">${EMAIL}</a>.</div>`;
   } else if (FTAB === 'mon') {
     B.innerHTML = p.man.length ? montajeHTML(p)
-      : `<div class="empty">Aún no tenemos instrucciones de montaje en la web para esta referencia. Mira los vídeos en <a href="${YT}" target="_blank" rel="noopener">nuestro canal de YouTube</a> o escríbenos a <a href="mailto:${EMAIL}">${EMAIL}</a>.</div>`;
+      : `<div class="empty">Aún no tenemos instrucciones de montaje en la web para esta referencia. Escríbenos por <a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a> o a <a href="mailto:${EMAIL}">${EMAIL}</a>.</div>`;
   } else {
     const v = videoOf(p);
     B.innerHTML = v ? `<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${esc(v)}" title="Vídeo ${esc(p.ref)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><p class="note"><a href="${YT}" target="_blank" rel="noopener">Más vídeos en nuestro canal de YouTube</a></p>`
-      : `<iframe class="vid" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUxjZRdc91Ud3yjhTSC2wokg" title="Vídeos de EZKANDA" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><p class="note">Vídeos de producto y montaje de EZKANDA. Usa la lista del reproductor para elegir otro vídeo. <a href="${YT}" target="_blank" rel="noopener">Abrir el canal en YouTube</a></p>`;
+      : `<iframe class="vid" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUxjZRdc91Ud3yjhTSC2wokg" title="Vídeos de EZKANDA" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><p class="note">Vídeos de producto de EZKANDA. Usa la lista del reproductor para elegir otro vídeo. <a href="${YT}" target="_blank" rel="noopener">Abrir el canal en YouTube</a></p>`;
   }
   B.scrollTop = 0;
 }
