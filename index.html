@@ -222,6 +222,7 @@ footer a{color:#fff}
 .vsel .vr button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff}
 .vsel .vr button.na{opacity:.45}
 .vsel small{display:block;color:var(--mute);margin-top:6px}
+.fx{border:0;background:var(--or);color:#fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px;margin-right:6px;cursor:pointer}
 .cnt{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .vm{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .vm button{border:0;background:var(--bg);color:var(--ink);padding:6px 12px;font-size:13px;font-weight:600;min-height:34px;cursor:pointer}
@@ -334,21 +335,12 @@ footer a{color:#fff}
   <div>
     <div class="eyebrow">Catálogo técnico online</div>
     <h1>Más de 30 años creando accesorios y herrajes para muebles</h1>
-    <p>Desde 1992, diseños exclusivos y extraíbles de fácil instalación y desmontaje. Busca por referencia o medida y consulta la ficha técnica, el montaje y los vídeos de producto.</p>
+    <p>Desde 1992, accesorios extraíbles de fácil instalación.</p>
   </div>
   <div class="stats" id="stats"></div>
 </div></section>
 
 <section class="nov wrap" aria-labelledby="novH"><h2 id="novH">Novedades 2027 <b>NUEVO</b></h2><div class="ng" id="nov"></div></section>
-
-<section class="elige wrap" aria-labelledby="egH"><h2 id="egH">Cómo elegir tu extraíble</h2><p>Tres datos de tu mueble y te enseñamos lo que encaja.</p>
-<div class="eg">
-  <div class="es"><svg viewBox="0 0 92 72" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="22" y="14" width="48" height="52" rx="3"/><line x1="46" y1="14" x2="46" y2="66"/><g class="a" stroke="currentColor"><line x1="24" y1="6" x2="68" y2="6"/><path d="M29 2l-5 4 5 4M63 2l5 4-5 4"/></g></svg><div><b>Ancho del hueco</b><br><span>Mide el ancho interior del mueble: de 15 a 90 cm.</span></div><select id="egW" aria-label="Ancho del mueble"><option value="">Cualquier ancho</option></select></div>
-  <div class="es"><svg viewBox="0 0 92 72" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="24" y="6" width="44" height="60" rx="3"/><line x1="24" y1="26" x2="68" y2="26"/><line x1="24" y1="46" x2="68" y2="46"/><g class="a" stroke="currentColor"><line x1="80" y1="8" x2="80" y2="64"/><path d="M76 13l4-5 4 5M76 59l4 5 4-5"/></g></svg><div><b>Altura del mueble</b><br><span>Cocinas de 70 cm o de 80 cm de alto.</span></div><div class="ch" id="egA"><button data-v="70" aria-pressed="false">70 cm</button><button data-v="80" aria-pressed="false">80 cm</button></div></div>
-  <div class="es"><svg viewBox="0 0 92 72" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="14" width="34" height="46" rx="2" fill="currentColor" fill-opacity=".85"/><g class="a" stroke="currentColor"><rect x="52" y="14" width="34" height="46" rx="2"/><path d="M58 14v46M64 14v46M70 14v46M76 14v46M82 14v46M52 30h34M52 46h34" stroke-width="1.5"/></g></svg><div><b>Serie</b><br><span>Kosmos: chapa en antracita. Classic: varilla cromada, antracita o blanca.</span></div><div class="ch" id="egS"><button data-v="KOSMOS" aria-pressed="false">Kosmos</button><button data-v="CLASSIC" aria-pressed="false">Classic</button></div></div>
-</div>
-<div class="ego"><button id="egGo">Ver productos</button><span id="egN"></span></div>
-</section>
 
 <section class="cats wrap" aria-labelledby="catH"><h2 id="catH">¿Qué estás buscando?</h2><div class="cg" id="cats"></div></section>
 
@@ -356,7 +348,7 @@ footer a{color:#fff}
   <input type="search" id="q" placeholder="Busca referencia o producto: RCH80, botellero 30, BA20x70…" aria-label="Buscar">
   <div class="seg" id="fSerie" role="group" aria-label="Serie"><button data-v="" aria-pressed="true">Todas</button><button data-v="KOSMOS" aria-pressed="false">Kosmos</button><button data-v="CLASSIC" aria-pressed="false">Classic</button></div>
   <div class="seg" id="fAlt" role="group" aria-label="Altura"><button data-v="" aria-pressed="true">70 y 80</button><button data-v="70" aria-pressed="false">70 cm</button><button data-v="80" aria-pressed="false">80 cm</button></div>
-  <select id="fTipo" aria-label="Tipo de producto"><option value="">Todos los productos</option></select>
+  <select id="fTipo" hidden aria-label="Tipo de producto"><option value="">Todos los productos</option></select>
   <div class="anchos" id="fAncho" role="group" aria-label="Ancho de mueble"></div>
 </div></div>
 
@@ -560,7 +552,7 @@ fetch('products.json').then(r => r.json()).then(rows => {
   const tipos = [...new Set(P.map(p => p.tipo))].sort((a,b) => a.localeCompare(b,'es'));
   $('#fTipo').insertAdjacentHTML('beforeend', tipos.map(t => `<option>${esc(t)}</option>`).join(''));
   paintCats(tipos);
-  paintNov(); paintElige(); paintVids(); paintInsp();
+  paintNov(); paintVids(); paintInsp();
   $('#stats').innerHTML = [[P.length.toLocaleString('es-ES'),'referencias'],['+30','años de experiencia'],['ES · PT','envío a toda España y Portugal']].map(([a,b]) => `<div>${a}<span>${b}</span></div>`).join('');
   for (const k of Object.keys(cart)) if (!byRef[k]) delete cart[k];
   paintN(); apply();
@@ -678,7 +670,7 @@ function card(p){
 function more(){
   const L = VM === 'g' ? gview : view, next = L.slice(shown, shown + 48); shown += next.length;
   $('#grid').insertAdjacentHTML('beforeend', next.map(VM === 'g' ? gcard : card).join(''));
-  $('#count').textContent = !view.length ? 'Ninguna referencia coincide con la búsqueda.' : VM === 'g' ? `${gview.length} productos · ${view.length.toLocaleString('es-ES')} referencias` : `${view.length.toLocaleString('es-ES')} referencias`;
+  $('#count').innerHTML = (f.tipo ? `<button class="fx" data-fx>${esc(f.tipo)} ✕</button> ` : '') + esc(!view.length ? 'Ninguna referencia coincide con la búsqueda.' : VM === 'g' ? `${gview.length} productos · ${view.length.toLocaleString('es-ES')} referencias` : `${view.length.toLocaleString('es-ES')} referencias`);
   $('#more').hidden = shown >= L.length;
 }
 function addTo(ref, n){ n = Math.max(1, parseInt(n) || 1); cart[ref] = (cart[ref] || 0) + n; save(); }
@@ -765,16 +757,12 @@ function paintTab(){
   if (FTAB === 'res') {
     const sib = P.filter(x => x.ficha && x.ficha === p.ficha && x.serie === p.serie && x.alt === p.alt);
     const main = p.foto || p.ims[0] || 'logo.png', vid = videoOf(p);
-    const D = [['Referencia', p.ref], ['Producto', name(p)], ['Serie', p.serie], ['Mueble', p.alt ? p.alt + ' cm de alto' : ''], ['Acabado', p.acabado], ['Detalle', /^(G[EB]|izq\.|drch\.)\s·/.test(p.attrs || '') ? '' : p.attrs], ['Catálogo técnico', p.ficha || p.pag ? 'pág. ' + (p.ficha || p.pag) : '']].filter(x => x[1]);
+    const grp = p.g && p.g.refs.length > 1;
+    const D = [['Referencia', p.ref], ['Producto', grp ? '' : name(p)], ['Detalle', /^(G[EB]|izq\.|drch\.)\s·/.test(p.attrs || '') || /Esterilla|Ezkanda/.test(p.attrs || '') ? '' : p.attrs], ['Catálogo técnico', p.ficha || p.pag ? 'pág. ' + (p.ficha || p.pag) : '']].filter(x => x[1]);
     B.innerHTML = `<div class="res">
       <div><div class="hero-im" id="hIm"><img src="img/${esc(main)}" alt="${esc(name(p))}"><span class="hint">Pasa el ratón para ver el detalle · clic para pantalla completa</span></div></div>
       <div>
         ${selector(p)}${iconos(p)}<dl class="dl">${D.map(([a,b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
-        <div class="go">
-          <button data-tab="tec">Plano y medidas<span>${p.ims.length ? p.ims.length + ' pág. del catálogo' : 'No disponible'}</span></button>
-          <button data-tab="mon">Montaje<span>${p.man.length ? 'Instrucciones paso a paso' : 'Consultar'}</span></button>
-          <button data-tab="vid">Vídeo<span>Ver aquí</span></button>
-        </div>
         ${ambHTML(p)}
 
       </div></div>`;
@@ -894,6 +882,7 @@ st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
 document.addEventListener('click', e => {
   const t = e.target.closest('button,[data-close]'); if (!t) return;
   if (t.matches('[data-close]')) t.closest('dialog').close();
+  else if (t.hasAttribute('data-fx')) { f.tipo = ''; f.ancho = ''; $('#fTipo').value = ''; apply(); }
   else if (t.dataset.dk) elegir(t.dataset.dk, t.dataset.dv);
   else if (t.dataset.vm) { VM = t.dataset.vm; t.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === t)); apply(); }
   else if (t.dataset.tab) { FTAB = t.dataset.tab; paintTab(); }
