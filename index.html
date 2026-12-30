@@ -201,6 +201,7 @@ footer a{color:#fff}
 .dv::backdrop{background:rgba(10,10,12,.85)}
 .dv iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000;display:block}
 .dv button{position:absolute;top:-48px;right:0;width:42px;height:42px;border-radius:999px;border:0;background:#fff;color:#111;font-size:22px;cursor:pointer}
+.vgf .vc{flex-basis:calc((100% - 14px)/2)}
 .vone{aspect-ratio:16/9;max-width:900px;width:100%;border:0;border-radius:16px;background:#000}
 @media(max-width:900px){.vc{flex-basis:calc((100% - 14px)/2)}}
 @media(max-width:600px){.vc{flex-basis:78%}.vids{padding-top:24px}.vids h2{font-size:20px}}
@@ -499,9 +500,12 @@ function paintVids(){
   const V = $('#vg');
   if (!VIDEOS_HOME.length) { V.innerHTML = `<iframe class="vone" loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUxjZRdc91Ud3yjhTSC2wokg" title="Últimos vídeos de EZKANDA" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`; return; }
   V.className = 'vg';
-  V.innerHTML = VIDEOS_HOME.map(([id, t]) => `<button class="vc" data-yt="${esc(id)}"><div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt=""></div><b>${esc(t)}</b></button>`).join('');
-  V.addEventListener('click', e => {
-    const c = e.target.closest('.vc'); if (!c) return;
+  V.innerHTML = vcards();
+}
+const vcards = () => VIDEOS_HOME.map(([id, t]) => `<button class="vc" data-yt="${esc(id)}"><div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt=""></div><b>${esc(t)}</b></button>`).join('');
+{
+  document.addEventListener('click', e => {
+    const c = e.target.closest('.vc[data-yt]'); if (!c) return;
     let d = $('#dVid');
     if (!d) {
       document.body.insertAdjacentHTML('beforeend', '<dialog class="dv" id="dVid" aria-label="Vídeo"><button aria-label="Cerrar">×</button><div></div></dialog>');
@@ -706,7 +710,7 @@ function paintTab(){
   } else {
     const v = videoOf(p);
     B.innerHTML = v ? `<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${esc(v)}" title="Vídeo ${esc(p.ref)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><p class="note"><a href="${YT}" target="_blank" rel="noopener">Más vídeos en nuestro canal de YouTube</a></p>`
-      : `<iframe class="vid" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUxjZRdc91Ud3yjhTSC2wokg" title="Vídeos de EZKANDA" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><p class="note">Vídeos de producto de EZKANDA. Usa la lista del reproductor para elegir otro vídeo. <a href="${YT}" target="_blank" rel="noopener">Abrir el canal en YouTube</a></p>`;
+      : `<p class="note" style="margin-top:0">Vídeos de producto de EZKANDA. Pulsa uno para verlo en grande.</p><div class="vg vgf">${vcards()}</div><p class="note"><a href="${YT}" target="_blank" rel="noopener">Ver todos en YouTube</a></p>`;
   }
   B.scrollTop = 0;
 }
